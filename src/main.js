@@ -33,6 +33,7 @@ function setHint(text) {
 const WORK_MAX_W = Number(new URLSearchParams(location.search).get("w")) || 384;  // 检测降采样宽度
 const REGIONS = [[0, 0.55], [0.45, 1]]; // 双视角重叠分区
 const DEDUP_DIST = 0.08;
+const DEDUP_CX = 0.16;   // 中心点距离更小 → 必定是同一人被两个分区各检一次
 
 let rules = null;
 let landmarker = null;
@@ -398,7 +399,8 @@ function detectRegions(useDual) {
   out.sort((p, q) => meanVis(q.vis) - meanVis(p.vis));
   const kept = [];
   for (const p of out) {
-    const dup = kept.some((k) => meanDist(k.rawPts, p.rawPts) < DEDUP_DIST);
+    const dup = kept.some((k) =>
+      meanDist(k.rawPts, p.rawPts) < DEDUP_DIST || Math.abs(k.cx - p.cx) < DEDUP_CX);
     if (!dup) kept.push(p);
   }
   kept.sort((p, q) => p.cx - q.cx);
@@ -700,10 +702,23 @@ function loop() {
     }
   }
 
-  // 渲染
-  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  // 渲染：按画布真实像素尺寸清除，避免 DPR / 尺寸变化时残留上一帧的半截骨架
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.restore();
+
   if (real) drawSkeleton(real.rawPts, "#DDF247", 4.5);
-  if (mirror) drawSkeleton(mirror.rawPts, "rgba(221,242,71,0.35)", 2.6, { glow: false, jointStroke: "rgba(196,181,253,0.45)" });
+
+  // 同一人被两个分区各检一次、关键点距离刚好超过去重阈值时，会同时被当成 real 和 mirror，
+  // 叠出两条夹角不同的骨架（iOS 上表现为肩部/躯干双线）。这里再做一层保底判定。
+  const sameBody = !!(real && mirror) && (
+    Math.abs(real.cx - mirror.cx) < DEDUP_CX + 0.06 ||
+    meanDist(real.rawPts, mirror.rawPts) < DEDUP_DIST + 0.04
+  );
+  if (mirror && !sameBody) {
+    drawSkeleton(mirror.rawPts, "rgba(221,242,71,0.35)", 2.6, { glow: false, jointStroke: "rgba(196,181,253,0.45)" });
+  }
 
   // 计数 + 红线
   const tSec = now / 1000;
@@ -1513,7 +1528,7 @@ function setAiCfg(cfg) {
 function coachPrompt(ex, summary) {
   const prof = readProfile();
   const bmiV = calcBmi(prof);
-  const assess = assessBody({ bmi: bmiV, bodyFat: prof.bodyFat, gender: prof.gender });
+  const assess = assessBody({ bmi: bmiV, bodyFat: prof.bodyFat, gender: prof.gender, goal: prof.goal });
   const body = [
     prof.height ? `身高 ${prof.height}cm` : null,
     prof.weight ? `体重 ${prof.weight}kg` : null,

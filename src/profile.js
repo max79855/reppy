@@ -71,12 +71,27 @@ export function bodyFatLabel(bodyFat, gender) {
  * 单看 BMI 会把「体重正常但体脂 28%」这种隐性肥胖判成标准，所以两者一起看。
  * 返回 { label, tone, detail, advice }
  */
-export function assessBody({ bmi, bodyFat, gender } = {}) {
+export function assessBody({ bmi, bodyFat, gender, goal } = {}) {
   if (!Number.isFinite(bmi)) return null;
   const hasFat = Number.isFinite(bodyFat);
-  const fatHigh = hasFat && bodyFatLabel(bodyFat, gender) === "偏高";
-  const fatVeryHigh = hasFat && bodyFatLabel(bodyFat, gender) === "偏高较多";
-  const fatLow = hasFat && bodyFatLabel(bodyFat, gender) === "偏低";
+  const fatText = hasFat ? bodyFatLabel(bodyFat, gender) : "";
+  const fatHigh = fatText === "偏高";
+  const fatVeryHigh = fatText === "偏高较多";
+  const fatLow = fatText === "偏低";
+  // 体脂不高（偏低或正常）：BMI 偏高多半来自肌肉量，不能机械判超重
+  const leanByFat = hasFat && (fatLow || fatText === "正常");
+  const g = goal === "fat" ? "fat" : goal === "muscle" ? "muscle" : "default";
+  // 肌肉型 / 壮实型：建议随当前目标模式走，避免和「增肌」模式打架
+  const leanAdvice = {
+    muscle: "体脂不高，按增肌模式继续加重量——BMI 偏高主要是肌肉贡献",
+    fat: "体脂已在理想区间，不必再减；建议转增肌或维持，砍掉长时间有氧",
+    default: "按力量训练继续，这里的 BMI 偏高多半来自肌肉量，不用掉秤",
+  }[g];
+  const bulkyAdvice = {
+    muscle: "力量基础不错，继续加重量；BMI 数字不用太在意",
+    fat: "体脂控制得可以，建议维持或转增肌，别再追求掉秤",
+    default: "按力量训练继续，注意关节保护与动作质量",
+  }[g];
 
   let label, tone, detail;
 
@@ -109,10 +124,35 @@ export function assessBody({ bmi, bodyFat, gender } = {}) {
   }
 
   if (bmi < 28) {
-    label = fatVeryHigh ? "肥胖倾向" : "超重";
-    tone = "warn";
-    detail = hasFat ? `BMI ${bmi} 超重，体脂 ${bodyFat}%` : `BMI ${bmi} 超重`;
-    return { label, tone, detail, advice: "减脂模式：轻哑铃多组数 + 每周 3 次有氧" };
+    // 体脂不高 → 肌肉型，不判超重、不劝减脂
+    if (leanByFat) {
+      return {
+        label: "肌肉型", tone: "good",
+        detail: `BMI ${bmi} 偏高，但体脂 ${bodyFat}% ${fatText}，属于肌肉量高的体型`,
+        advice: leanAdvice,
+      };
+    }
+    if (fatVeryHigh) {
+      return {
+        label: "肥胖倾向", tone: "warn",
+        detail: `BMI ${bmi} 超重，体脂 ${bodyFat}% 偏高较多`,
+        advice: "减脂模式：轻哑铃多组数 + 每周 3 次有氧",
+      };
+    }
+    return {
+      label: "超重", tone: "warn",
+      detail: hasFat ? `BMI ${bmi} 超重，体脂 ${bodyFat}% ${fatText}` : `BMI ${bmi} 超重（未填体脂，也可能是肌肉量高）`,
+      advice: hasFat ? "减脂模式：轻哑铃多组数 + 每周 3 次有氧" : "先补上体脂率再判断：BMI 偏高也可能是肌肉量高，别急着减脂",
+    };
+  }
+
+  // BMI ≥ 28：体脂不高时按壮实处理，而不是一律判肥胖
+  if (leanByFat) {
+    return {
+      label: "壮实型", tone: "good",
+      detail: `BMI ${bmi} 高，但体脂 ${bodyFat}% ${fatText}，肌肉量大`,
+      advice: bulkyAdvice,
+    };
   }
 
   label = "肥胖";

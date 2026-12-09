@@ -217,8 +217,33 @@ const ok = (c, n) => { if (c) pass++; else { fail++; console.log("  ✗ " + n); 
   ok(a3.label === "紧实型" && a3.tone === "good", `BMI 正常+体脂低 → 紧实型（${a3.label}）`);
   const a4 = assessBody({ bmi: 17.6, bodyFat: 12, gender: "male" });
   ok(a4.label === "偏瘦" && /体重/.test(a4.advice), "BMI 偏低 → 偏瘦");
+  // 体脂不高时不能机械判超重（BMI 25 但体脂 5% 属于肌肉型）
   const a5 = assessBody({ bmi: 26.2, bodyFat: 20, gender: "male" });
-  ok(a5.label === "超重" && a5.tone === "warn", `BMI 26 → 超重（${a5.label}）`);
+  ok(a5.label === "肌肉型" && a5.tone === "good", `BMI 26 + 体脂 20% 正常 → 肌肉型（${a5.label}）`);
+  ok(!/减脂|有氧/.test(a5.advice), `肌肉型不劝减脂（${a5.advice}）`);
+
+  const lowFatHighBmi = assessBody({ bmi: 25, bodyFat: 5, gender: "male" });
+  ok(lowFatHighBmi.label === "肌肉型", `BMI 25 + 体脂 5% → 肌肉型（${lowFatHighBmi.label}）`);
+  ok(!/减脂|有氧/.test(lowFatHighBmi.advice), "低体脂不给减脂/有氧建议");
+
+  const lowFatMuscleGoal = assessBody({ bmi: 25, bodyFat: 5, gender: "male", goal: "muscle" });
+  ok(/增肌/.test(lowFatMuscleGoal.advice), `增肌模式下建议与模式一致（${lowFatMuscleGoal.advice}）`);
+  const lowFatCutGoal = assessBody({ bmi: 25, bodyFat: 5, gender: "male", goal: "fat" });
+  ok(/不必再减/.test(lowFatCutGoal.advice) && !/减脂模式/.test(lowFatCutGoal.advice),
+     `减脂模式下体脂已低也会劝阻继续减（${lowFatCutGoal.advice}）`);
+
+  const fatHighOverweight = assessBody({ bmi: 27, bodyFat: 23, gender: "male" });
+  ok(fatHighOverweight.label === "超重" && fatHighOverweight.tone === "warn",
+     `BMI 27 + 体脂 23% 偏高 → 超重（${fatHighOverweight.label}）`);
+  ok(/减脂/.test(fatHighOverweight.advice), "真超重仍然给减脂建议");
+
+  const bulky = assessBody({ bmi: 31, bodyFat: 12, gender: "male" });
+  ok(bulky.label === "壮实型" && bulky.tone === "good", `BMI 31 + 体脂 12% → 壮实型（${bulky.label}）`);
+  ok(!/减脂|有氧/.test(bulky.advice), "壮实型不劝减脂");
+
+  const noFatOverweight = assessBody({ bmi: 26, gender: "male" });
+  ok(noFatOverweight.label === "超重" && /体脂/.test(noFatOverweight.advice),
+     "未填体脂时提示先补体脂，而不是直接劝减");
   const a6 = assessBody({ bmi: 31, bodyFat: 32, gender: "male" });
   ok(a6.label === "肥胖" && a6.tone === "danger", `BMI 31 → 肥胖（${a6.label}）`);
   ok(assessBody({ bmi: null }) === null, "缺 BMI 返回 null");

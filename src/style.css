@@ -1,3 +1,23 @@
+/* ---------------------------------------------------------
+   iOS / 移动端长按行为
+   长按普通文字不再弹「拷贝 / 查询 / 翻译 / 搜索网页」系统菜单，
+   也不再显示文本选择手柄；输入框与可编辑区保留正常选择。
+   --------------------------------------------------------- */
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 /* =========================================================
    SunFit Pulse — 炭黑中性暗色运动风（Stitch 2026-12 新版）
    令牌取自 _1/code.html tailwind.config：

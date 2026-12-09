@@ -268,7 +268,7 @@ export function renderProfile() {
   $("pf-fat-val").textContent = Number.isFinite(p.bodyFat) ? p.bodyFat.toFixed(1) : "--";
   $("pf-bmi").textContent = bmi ?? "--";
   $("pf-bmi-note").textContent = bmi
-    ? `${assessName(assessBody({ bmi, bodyFat: p.bodyFat, gender: p.gender })?.label || bmiLabel(bmi))}`
+    ? `${assessName(assessBody({ bmi, bodyFat: p.bodyFat, gender: p.gender, goal: p.goal })?.label || bmiLabel(bmi))}`
       + ` · ${t("goal.current", { goal: t((p.goal || DEFAULT_GOAL) === "fat" ? "goal.fat" : "goal.muscle") })}`
     : t("me.autoCalc");
 
@@ -277,8 +277,8 @@ export function renderProfile() {
 }
 
 const ASSESS_I18N = {
-  zh: { "偏瘦": "偏瘦", "紧实型": "紧实型", "标准": "标准", "隐性肥胖": "隐性肥胖", "超重": "超重", "肥胖倾向": "肥胖倾向", "肥胖": "肥胖" },
-  en: { "偏瘦": "Underweight", "紧实型": "Lean & strong", "标准": "Balanced", "隐性肥胖": "Skinny-fat", "超重": "Overweight", "肥胖倾向": "Obese trend", "肥胖": "Obese" },
+  zh: { "偏瘦": "偏瘦", "紧实型": "紧实型", "标准": "标准", "隐性肥胖": "隐性肥胖", "超重": "超重", "肥胖倾向": "肥胖倾向", "肥胖": "肥胖", "肌肉型": "肌肉型", "壮实型": "壮实型" },
+  en: { "偏瘦": "Underweight", "紧实型": "Lean & strong", "标准": "Balanced", "隐性肥胖": "Skinny-fat", "超重": "Overweight", "肥胖倾向": "Obese trend", "肥胖": "Obese", "肌肉型": "Muscular", "壮实型": "Solid build" },
 };
 const ASSESS_ADVICE = {
   zh: {
@@ -289,6 +289,16 @@ const ASSESS_ADVICE = {
     "超重": "减脂模式：轻哑铃多组数 + 每周 3 次有氧",
     "肥胖倾向": "减脂模式：轻哑铃多组数 + 每周 3 次有氧",
     "肥胖": "先从饮食和快走开始，力量训练选轻重量保护关节",
+    "肌肉型": {
+      muscle: "体脂不高，按增肌模式继续加重量——BMI 偏高主要是肌肉贡献",
+      fat: "体脂已在理想区间，不必再减；建议转增肌或维持，砍掉长时间有氧",
+      default: "按力量训练继续，这里的 BMI 偏高多半来自肌肉量，不用掉秤",
+    },
+    "壮实型": {
+      muscle: "力量基础不错，继续加重量；BMI 数字不用太在意",
+      fat: "体脂控制得可以，建议维持或转增肌，别再追求掉秤",
+      default: "按力量训练继续，注意关节保护与动作质量",
+    },
   },
   en: {
     "偏瘦": "Eat more and train big muscle groups first — don't cut yet",
@@ -298,22 +308,36 @@ const ASSESS_ADVICE = {
     "超重": "Cut mode: lighter dumbbells, more sets, 3 cardio sessions a week",
     "肥胖倾向": "Cut mode: lighter dumbbells, more sets, 3 cardio sessions a week",
     "肥胖": "Start with diet and brisk walking; use light weights to protect joints",
+    "肌肉型": {
+      muscle: "Body fat is low — keep adding weight in build mode; that BMI is mostly muscle",
+      fat: "Fat is already in range — don't cut further; switch to building or maintenance and drop the long cardio",
+      default: "Keep training for strength; the high BMI here is mostly muscle, not fat to lose",
+    },
+    "壮实型": {
+      muscle: "Solid base — keep adding weight, don't worry about the BMI number",
+      fat: "Fat is well controlled; maintain or build, stop chasing the scale",
+      default: "Keep training for strength, watch joint care and rep quality",
+    },
   },
 };
 
 export function assessName(label) {
   return (ASSESS_I18N[getLang()] || ASSESS_I18N.zh)[label] || label;
 }
-export function assessAdvice(label) {
-  return (ASSESS_ADVICE[getLang()] || ASSESS_ADVICE.zh)[label] || "";
+export function assessAdvice(label, goal) {
+  const v = (ASSESS_ADVICE[getLang()] || ASSESS_ADVICE.zh)[label];
+  if (!v) return "";
+  if (typeof v === "string") return v;
+  const g = goal === "fat" ? "fat" : goal === "muscle" ? "muscle" : "default";
+  return v[g] || v.default || "";
 }
 function assessLabelOf(bmi, profile) {
-  return assessName(assessBody({ bmi, bodyFat: profile.bodyFat, gender: profile.gender })?.label || bmiLabel(bmi));
+  return assessName(assessBody({ bmi, bodyFat: profile.bodyFat, gender: profile.gender, goal: profile.goal })?.label || bmiLabel(bmi));
 }
 
 /** 体型评估（BMI × 体脂率） */
 export function renderAssess(profile, bmi) {
-  const a = assessBody({ bmi, bodyFat: profile.bodyFat, gender: profile.gender });
+  const a = assessBody({ bmi, bodyFat: profile.bodyFat, gender: profile.gender, goal: profile.goal });
   const tag = $("assess-tag");
   if (!tag) return;
   if (!a) {
@@ -329,7 +353,7 @@ export function renderAssess(profile, bmi) {
   $("assess-detail").textContent = bf
     ? `BMI ${bmi} · ${t("me.bodyFat")} ${bf}%`
     : `BMI ${bmi}`;
-  $("assess-advice").textContent = assessAdvice(a.label);
+  $("assess-advice").textContent = assessAdvice(a.label, profile.goal);
 }
 
 /** 点选后立即保存 + 重算 + 刷新主页参数 */
@@ -357,7 +381,7 @@ export function renderGreeting() {
     return;
   }
   const bmi = calcBmi(p);
-  const a = assessBody({ bmi, bodyFat: p.bodyFat, gender: p.gender });
+  const a = assessBody({ bmi, bodyFat: p.bodyFat, gender: p.gender, goal: p.goal });
   el.textContent = `${t(partKey)} · BMI ${bmi} ${assessName(a ? a.label : bmiLabel(bmi))}`
     + ` · ${t("goal.target", { goal: t(p.goal === "fat" ? "goal.fat" : "goal.muscle") })}`;
 }
