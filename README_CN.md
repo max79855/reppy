@@ -120,17 +120,33 @@
 
 ## 📥 下载
 
-> **安卓 APK** —— 随首个 Release 发布。
->
-> ```
-> https://github.com/max79855/reppy/releases/latest
-> ```
->
-> _直链：[Reppy-v1.0.0-release.apk](https://github.com/max79855/reppy/releases/latest)_
+两个安装包都在 **[最新 Release](https://github.com/max79855/reppy/releases/latest)** 里。
 
-- **系统要求：** Android 5.1+（API 22），arm64
-- **体积：** 约 28.6 MB（模型、WASM、全部语音都打进包里，断网零依赖）
-- **签名：** 正式 release 签名，关闭了 `allowBackup`，禁止明文流量
+### 安卓 —— 已签名 APK
+
+> [`Reppy-v1.0.0-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-v1.0.0-release.apk) · 28.6 MB
+
+| | |
+|---|---|
+| 系统要求 | Android 5.1+（API 22），arm64 |
+| 体积 | 约 28.6 MB —— 模型、WASM、全部语音都打进包里，断网零依赖 |
+| 签名 | 正式 release 签名（v1 + v2），关闭 `allowBackup`，禁止明文流量 |
+
+浏览器里直接装，不用应用商店、不用注册账号。
+
+### iOS —— 未签名 IPA（自备签名）
+
+> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-ios-unsigned.ipa) · 25.5 MB
+
+每次推送 `v*` 标签，[iOS 工作流](.github/workflows/build-ios.yml) 会在 macOS 云机器上从源码重新编译。这个包**没有签名**，iOS 会直接拒绝安装，需要用侧载工具自己签：
+
+| 工具 | 说明 |
+|---|---|
+| [Sideloadly](https://sideloadly.io/) | Windows / macOS · 免费 Apple ID 即可 · 证书 7 天，到期重签 |
+| [AltStore](https://altstore.io/) | macOS / Windows · 到期前自动续签 |
+| Xcode → Devices & Simulators | 直接拖入 IPA · 长期使用需付费开发者账号 |
+
+签完就能正常用——相机和蓝牙心率带的权限说明已经写进包里，不会再额外弹窗问你要不要。
 
 ---
 
@@ -190,7 +206,7 @@ https://localhost:5173/?debug=1
 - [x] 端侧姿态 + 10 个动作 + 双语语音
 - [x] BLE 心率带接入
 - [x] 15+ 大模型服务商，离线优先
-- [ ] **iOS 版本** —— 云端 CI（macOS runner）编译中
+- [x] **iOS 版本** —— macOS 云端 CI 编译，每次 `v*` 标签自动把未签名 IPA 挂到 Release
 - [ ] **2.0 对话教练** —— 直接问「我深蹲为什么膝盖疼」，基于你自己的训练历史回答
 - [ ] 自定义动作（自己写阈值）
 - [ ] Apple Watch / Wear OS 心率中继

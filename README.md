@@ -122,17 +122,33 @@ The only thing that can leave the device is the **numeric set summary** (rep cou
 
 ## 📥 Download
 
-> **Android APK** — coming with the first release.
->
-> ```
-> https://github.com/max79855/reppy/releases/latest
-> ```
->
-> _Direct APK: [`Reppy-v1.0.0-release.apk`](https://github.com/max79855/reppy/releases/latest)_
+Both artifacts live on the **[latest release](https://github.com/max79855/reppy/releases/latest)**.
 
-- **Requires:** Android 5.1+ (API 22), arm64
-- **Size:** ~28.6 MB (ships the pose model + WASM + all voice lines, so it works with zero network)
-- **Signature:** signed with a release key; no `allowBackup`, no clear-text traffic
+### Android — signed APK
+
+> [`Reppy-v1.0.0-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-v1.0.0-release.apk) · 28.6 MB
+
+| | |
+|---|---|
+| Requires | Android 5.1+ (API 22), arm64 |
+| Size | ~28.6 MB — the pose model, WASM bundle and every voice line ship inside, so it runs with zero network |
+| Signature | release key (v1 + v2 schemes), `allowBackup` off, cleartext blocked |
+
+Install it straight from the browser — no Play Store, no account.
+
+### iOS — unsigned IPA (bring your own signing)
+
+> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-ios-unsigned.ipa) · 25.5 MB
+
+Rebuilt from source on every `v*` tag by the [iOS workflow](.github/workflows/build-ios.yml) on a macOS runner. It is **not signed** — iOS refuses to install it as-is. Sign it yourself with a sideloading tool:
+
+| Tool | Notes |
+|---|---|
+| [Sideloadly](https://sideloadly.io/) | Windows / macOS · a free Apple ID works · 7-day certificate, re-sign weekly |
+| [AltStore](https://altstore.io/) | macOS / Windows · auto re-signs before the 7-day limit |
+| Xcode → Devices & Simulators | drag the IPA in · needs a paid Apple Developer account for longer validity |
+
+Bluetooth heart-rate straps and the camera work normally once signed — the usage descriptions are already baked into the bundle.
 
 ---
 
@@ -192,7 +208,7 @@ Runs the whole detection pipeline against a still frame — useful for measuring
 - [x] On-device pose + 10 exercises + bilingual voice
 - [x] BLE heart-rate strap integration
 - [x] 15+ LLM providers, offline-first
-- [ ] **iOS build** — cloud CI (macOS runner) in progress
+- [x] **iOS build** — macOS CI builds an unsigned IPA on every `v*` tag and attaches it to the release
 - [ ] **2.0 conversational coach** — ask "why does my knee hurt on squats?" and get an answer grounded in your own rep history
 - [ ] Custom exercise authoring (bring your own thresholds)
 - [ ] Apple Watch / Wear OS heart-rate relay
