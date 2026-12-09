@@ -126,7 +126,7 @@
 > https://github.com/max79855/reppy/releases/latest
 > ```
 >
-> _直链：[\`Reppy-v1.0.0-release.apk\`](https://github.com/max79855/reppy/releases/latest)_
+> _直链：[Reppy-v1.0.0-release.apk](https://github.com/max79855/reppy/releases/latest)_
 
 - **系统要求：** Android 5.1+（API 22），arm64
 - **体积：** 约 28.6 MB（模型、WASM、全部语音都打进包里，断网零依赖）

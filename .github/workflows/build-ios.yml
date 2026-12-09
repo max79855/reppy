@@ -1,0 +1,146 @@
+name: Build iOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: Unsigned IPA (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Show toolchain
+        run: |
+          node -v
+          npm -v
+          xcodebuild -version
+          pod --version || echo "CocoaPods not preinstalled"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Add iOS platform
+        run: npx cap add ios
+
+      - name: Sync web assets into iOS project
+        run: npx cap sync ios
+
+      # ------------------------------------------------------------------
+      # Info.plist：相机 / 蓝牙用途说明 + 显示名
+      # ------------------------------------------------------------------
+      - name: Patch Info.plist
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          set_plist() {
+            KEY="$1"; VALUE="$2"
+            /usr/libexec/PlistBuddy -c "Delete :$KEY" "$PLIST" 2>/dev/null || true
+            /usr/libexec/PlistBuddy -c "Add :$KEY string $VALUE" "$PLIST"
+          }
+
+          set_plist NSCameraUsageDescription \
+            "Reppy uses the front camera for on-device pose tracking and real-time form correction. Video frames never leave your device."
+
+          set_plist NSBluetoothAlwaysUsageDescription \
+            "Reppy connects to Bluetooth LE heart-rate straps to show your heart rate during a set."
+
+          set_plist NSBluetoothPeripheralUsageDescription \
+            "Reppy connects to Bluetooth LE heart-rate straps to show your heart rate during a set."
+
+          set_plist CFBundleDisplayName "Reppy"
+
+          echo "--- resulting keys ---"
+          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Print :NSBluetoothAlwaysUsageDescription" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$PLIST"
+
+      # ------------------------------------------------------------------
+      # App 图标：docs/media/logo.png → 1024×1024、无 alpha 通道
+      # ------------------------------------------------------------------
+      - name: Set app icon
+        run: |
+          ICON="ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          SRC="docs/media/logo.png"
+          test -f "$SRC" || { echo "logo.png missing"; exit 1; }
+
+          # 苹果要求 App Store 图标不能带 alpha 通道
+          sips -s format png -z 1024 1024 "$SRC" --out "$ICON" >/dev/null
+          if [ "$(sips -g hasAlpha "$ICON" | awk '/hasAlpha/{print $2}')" = "yes" ]; then
+            echo "alpha detected, flattening through JPEG"
+            sips -s format jpeg -s formatOptions best "$SRC" --out /tmp/icon_flat.jpg >/dev/null
+            sips -s format png -z 1024 1024 /tmp/icon_flat.jpg --out "$ICON" >/dev/null
+          fi
+
+          echo "--- icon spec ---"
+          sips -g pixelWidth -g pixelHeight -g hasAlpha "$ICON"
+
+      # ------------------------------------------------------------------
+      # 编译（不签名，产出未签名 .app）
+      # ------------------------------------------------------------------
+      - name: Build with xcodebuild
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            -derivedDataPath build_ios \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="build_ios/Build/Products/Release-iphoneos/App.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::App.app not found, dumping products dir"
+            find build_ios/Build/Products -maxdepth 3 || true
+            exit 1
+          fi
+
+          rm -rf Payload Reppy-ios-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry Reppy-ios-unsigned.ipa Payload
+
+          echo "--- artifact ---"
+          ls -lh Reppy-ios-unsigned.ipa
+          unzip -l Reppy-ios-unsigned.ipa | head -20
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reppy-ios-unsigned
+          path: Reppy-ios-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload xcodebuild log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: |
+            build_ios/Logs/**/*.xcactivitylog
+          if-no-files-found: ignore
+          retention-days: 7
