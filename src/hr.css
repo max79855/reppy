@@ -1,0 +1,257 @@
+/* =========================================================
+   蓝牙心率：主页入口 / 抽屉 / 训练 HUD
+   ========================================================= */
+
+/* ---- 主页右上角：大心形心率标（数字嵌在心里，带呼吸灯） ---- */
+.hh-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+
+.hr-btn {
+  position: relative; flex: 0 0 46px;
+  width: 46px; height: 42px; padding: 0;
+  background: transparent; border: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .22s var(--ease);
+}
+.hr-btn:active { transform: scale(.93); }
+
+.hb-heart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hb-path {
+  fill: rgba(248, 250, 252, 0.06);
+  stroke: rgba(161, 161, 170, 0.75);
+  stroke-width: 5.5;
+  stroke-linejoin: round;
+  transition: fill .3s ease, stroke .3s ease;
+}
+.hb-bpm {
+  position: relative; z-index: 2;
+  margin-top: -3px;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 800; letter-spacing: -.4px;
+  color: var(--fg-mute); font-variant-numeric: tabular-nums;
+  line-height: 1; opacity: 0;
+  transition: color .3s ease, opacity .3s ease;
+}
+
+/* 已连接：酸橙描边 + 数字显示 + 呼吸灯 */
+.hr-btn.on .hb-path {
+  fill: rgba(221, 242, 71, 0.18);
+  stroke: var(--lime);
+  filter: drop-shadow(0 0 6px rgba(221, 242, 71, .55));
+  animation: hbBreath 1.35s ease-in-out infinite;
+}
+.hr-btn.on .hb-bpm { color: var(--lime); opacity: 1; }
+.hr-btn.on { animation: hbScale 1.35s ease-in-out infinite; }
+
+@keyframes hbBreath {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(221, 242, 71, .4)); }
+  50%      { filter: drop-shadow(0 0 13px rgba(221, 242, 71, .95)); }
+}
+@keyframes hbScale {
+  0%, 100% { transform: scale(1); }
+  22%      { transform: scale(1.08); }
+  44%      { transform: scale(1); }
+}
+
+/* 心率过高：转红 */
+.hr-btn[data-level="high"] .hb-path { stroke: #FFC24D; fill: rgba(255, 194, 77, .18);
+  filter: drop-shadow(0 0 8px rgba(255, 194, 77, .6)); }
+.hr-btn[data-level="high"] .hb-bpm { color: #FFC24D; }
+.hr-btn[data-level="danger"] .hb-path { stroke: var(--red); fill: rgba(255, 180, 171, .22);
+  filter: drop-shadow(0 0 10px rgba(255, 107, 107, .8)); animation-duration: .7s; }
+.hr-btn[data-level="danger"] .hb-bpm { color: var(--red); }
+
+/* ---- 心率抽屉 ---- */
+.hr-drawer { gap: 12px; }
+.hr-status {
+  flex: 0 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--glass); border: 1px solid var(--outline);
+  font-size: 12.5px; color: var(--fg-dim); line-height: 1.4;
+}
+.hr-status .st-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px;
+  background: rgba(161, 161, 170, .6);
+}
+.hr-status.on { border-color: rgba(221, 242, 71, .34); background: rgba(221, 242, 71, .08); }
+.hr-status.on .st-dot { background: var(--lime); box-shadow: 0 0 8px rgba(221,242,71,.8); }
+.hr-status .st-bpm {
+  margin-left: auto; font-family: var(--font-display);
+  font-size: 17px; font-weight: 800; color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.hr-list { display: flex; flex-direction: column; gap: 7px; }
+.hr-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border-radius: var(--r-md);
+  background: var(--glass); border: 1px solid var(--outline);
+  color: var(--fg); text-align: left; width: 100%;
+  transition: background var(--t) var(--ease);
+}
+.hr-item:active { background: var(--glass-hi); }
+.hr-item .hi-ic {
+  width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: var(--lime);
+  background: rgba(221, 242, 71, .12);
+}
+.hr-item .hi-name {
+  flex: 1; min-width: 0;
+  font-size: 13.5px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hr-item .hi-rssi {
+  font-size: 11px; color: var(--fg-mute);
+  font-variant-numeric: tabular-nums; flex: 0 0 auto;
+}
+.hr-item.connecting { opacity: .6; }
+
+.hr-empty {
+  padding: 14px 8px; text-align: center;
+  font-size: 12.5px; color: var(--fg-mute); line-height: 1.6;
+}
+.hr-empty.err { color: var(--red); }
+
+.hr-showall {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 2px; padding: 8px 2px 0;
+  font-size: 12px; color: var(--fg-mute);
+  border-top: 1px solid var(--outline);
+}
+.hr-showall input[type="checkbox"] {
+  width: 16px; height: 16px; flex: 0 0 16px; margin: 0;
+  accent-color: var(--lime);
+}
+
+.hr-hint {
+  margin: 0; flex: 0 0 auto;
+  font-size: 11.5px; color: var(--fg-mute); line-height: 1.5;
+}
+
+/* ---- 设置抽屉里的心率入口 ---- */
+.hr-entry {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 12px; border-radius: var(--r-md);
+  background: var(--glass); border: 1px solid var(--outline);
+  color: var(--fg);
+}
+.hr-entry:active { background: var(--glass-hi); }
+.hr-entry .q-left { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; }
+.hr-entry .ic.dim { font-size: 16px; color: var(--lime); }
+.hr-entry-r { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.hr-entry-state { font-size: 12px; color: var(--fg-mute); font-variant-numeric: tabular-nums; }
+.hr-entry-state.on { color: var(--lime); font-weight: 700; }
+.hr-entry .ic.chev { font-size: 14px; color: var(--fg-mute); }
+
+/* ---- 训练页 HUD 心率项 ---- */
+.tr-hr {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  background: rgba(221, 242, 71, .14);
+  border: 0.5px solid rgba(221, 242, 71, .34);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tr-hr.hidden { display: none !important; }
+.tr-hr b {
+  font-size: 12.5px; font-weight: 800; color: var(--lime); line-height: 1;
+}
+.tr-hr i {
+  font-style: normal; font-size: 9px; font-weight: 600;
+  color: rgba(248, 250, 252, .5);
+}
+.tr-hr em {
+  font-style: normal; font-size: 11px; font-weight: 700;
+  color: var(--fg); line-height: 1;
+}
+
+
+/* =========================================================
+   训练画面：大心形实时心率球
+   ========================================================= */
+/* 叠在取景卡左上角（不改变取景框尺寸） */
+.hr-orb {
+  position: absolute; left: 20px; top: 18px; z-index: 7;
+  width: 84px; height: 78px; padding: 0;
+  background: transparent; border: 0;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
+  transition: transform .25s var(--ease);
+}
+.hr-orb.hidden { display: none !important; }
+.hr-orb:active { transform: scale(.95); }
+
+.orb-heart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orb-path {
+  fill: rgba(20, 21, 24, .82);
+  stroke: var(--lime);
+  stroke-width: 3.2;
+  transition: fill .3s ease, stroke .3s ease;
+}
+.hr-orb .orb-in {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-top: -10px; line-height: 1;
+}
+.hr-orb .orb-in b {
+  font-family: var(--font-display);
+  font-size: 25px; font-weight: 800; letter-spacing: -1px;
+  color: #fff; font-variant-numeric: tabular-nums;
+}
+.hr-orb .orb-in i {
+  margin-top: 3px;
+  font-style: normal; font-size: 8.5px; font-weight: 700;
+  letter-spacing: .8px; color: rgba(255, 255, 255, .55);
+}
+.hr-orb .orb-zone {
+  position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+  z-index: 3; white-space: nowrap;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  font-size: 9.5px; font-weight: 800; letter-spacing: .2px;
+  background: rgba(20, 21, 24, .92);
+  border: 0.5px solid rgba(255, 255, 255, .2);
+  color: var(--fg-dim);
+}
+.hr-orb .orb-zone:empty { display: none; }
+
+/* 分区配色 */
+.hr-orb[data-level="ok"] .orb-path { stroke: var(--lime); }
+.hr-orb[data-level="high"] .orb-path { stroke: #FFC24D; }
+.hr-orb[data-level="danger"] .orb-path { stroke: var(--red); fill: rgba(60, 12, 12, .86); }
+.hr-orb[data-level="danger"] { animation: orbBeat .9s ease-in-out infinite; }
+.hr-orb[data-level="high"] { animation: orbBeat 1.4s ease-in-out infinite; }
+@keyframes orbBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.09); }
+  36% { transform: scale(1); }
+  54% { transform: scale(1.05); }
+}
+.hr-orb[data-level="danger"] .orb-zone { background: var(--red); color: #2B0A0A; border-color: transparent; }
+.hr-orb[data-level="high"] .orb-zone { background: #FFC24D; color: #2B1B00; border-color: transparent; }
+
+/* 我的页：心率上限行 */
+.pf-hrline { display: flex; align-items: center; justify-content: space-between; }
+.hr-max {
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 800; color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 心率警告文字（相机画面中央上方，不挡人体） */
+.hr-warn {
+  position: absolute; left: 50%; top: 14%; transform: translate(-50%, -6px);
+  z-index: 9; pointer-events: none;
+  max-width: 84%;
+  padding: 8px 16px; border-radius: var(--r-pill);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 800; letter-spacing: .1px;
+  color: #2B1B00;
+  background: #FFC24D;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .5);
+  opacity: 0; transition: opacity .25s ease, transform .25s ease;
+}
+.hr-warn.show { opacity: 1; transform: translate(-50%, 0); }
+.hr-warn.danger { background: var(--red); color: #2B0A0A; }

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141518" />
+  <title>Reppy · 举举</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/overlays.css" />
+  <link rel="stylesheet" href="/src/hr.css" />
+</head>
+<body>
+
+<!-- ===== 本地内联 SVG 图标精灵：零在线字体依赖 ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.5 2.4 2.8-.6.7 2.8 2.4 1.5-1.4 2.4 1.4 2.4-2.4 1.5-.7 2.8-2.8-.6L12 21.2l-1.5-2.4-2.8.6-.7-2.8L4.6 15l1.4-2.4L4.6 10.2 7 8.7l.7-2.8 2.8.6z"/></symbol>
+  <symbol id="ic-dumbbell" viewBox="0 0 24 24"><path d="M4.5 9.5v5M7.5 7.5v9M16.5 7.5v9M19.5 9.5v5M7.5 12h9"/></symbol>
+  <symbol id="ic-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.4 1.4M9.5 3.5h5"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12.2 3c2.9 3.3 5.3 5.6 5.3 9.1a5.5 5.5 0 11-11 0c0-2.3 1.2-3.7 2.6-5.3.5 1.6 1.2 2.3 2.1 2.8.2-2.6.6-4.3 1-6.6z"/></symbol>
+  <symbol id="ic-camera" viewBox="0 0 24 24"><rect x="2.8" y="6.5" width="12.2" height="11" rx="2.6"/><path d="M15 11l5.2-3.2v8.4L15 13z"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="ic-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></symbol>
+  <symbol id="ic-pulse" viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 2-5h5"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20.2c-1.4-1.1-7.4-5.6-7.4-10.1A4.3 4.3 0 0112 7.4a4.3 4.3 0 017.4 2.7c0 4.5-6 9-7.4 10.1z"/></symbol>
+  <symbol id="ic-bluetooth" viewBox="0 0 24 24"><path d="M8 7.5l8 9V7.5l-8 9"/><path d="M12 4v16"/></symbol>
+  <symbol id="ic-tips" viewBox="0 0 24 24"><path d="M12 3.2a6 6 0 00-3.6 10.8c.6.5.9 1.2.9 1.9v.6h5.4v-.6c0-.7.3-1.4.9-1.9A6 6 0 0012 3.2z"/><path d="M10 19.4h4"/></symbol>
+  <symbol id="ic-chev-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="ic-chev-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+  <symbol id="ic-chev-down" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M15.5 9a4 4 0 010 6"/></symbol>
+  <symbol id="ic-body" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.8"/><path d="M12 7v6.5M12 9.2L8 8M12 9.2L16 8M12 13.5L9 20.5M12 13.5L15 20.5"/></symbol>
+  <symbol id="ic-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.6" r="1.7"/><path d="M13.5 8l-3 4 3.2 2 1 5.5M10.5 12l-3.2 1M13.7 14.2L9.5 16.5"/></symbol>
+  <symbol id="ic-rowing" viewBox="0 0 24 24"><path d="M2.5 7l7.5 6M21.5 7L14 13M12 13v7M9 17.5h6"/></symbol>
+  <symbol id="ic-gymnastics" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7.5v4.5M12 9L7.5 6.5M12 9l4.5-2.5M12 12l-3.5 3.5M12 12l3.5 3.5"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.4l3 1.8"/></symbol>
+</svg>
+
+<div id="app" data-view="home" data-mode="ready">
+  <!-- 氛围光：纯 CSS 渐变，无外链图片 -->
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <!-- ================= 主页视图 ================= -->
+  <section id="view-home" class="view">
+    <header class="home-head">
+      <div class="hh-left">
+        <div class="home-hi" id="home-hi"></div>
+        <h1 class="home-title" id="home-title" data-i18n="home.train">训练</h1>
+      </div>
+      <div class="hh-right">
+        <button id="btn-hr" class="hr-btn" data-action="open-hr" aria-label="心率设备">
+          <svg class="hb-heart" viewBox="0 0 100 92" aria-hidden="true">
+            <path class="hb-path" d="M50 88S6 60 6 32.5C6 15.5 20 6 32.5 6 41 6 46.5 10.5 50 16c3.5-5.5 9-10 17.5-10C80 6 94 15.5 94 32.5 94 60 50 88 50 88z"/>
+          </svg>
+          <b class="hb-bpm" id="hr-bpm-top"></b>
+        </button>
+        <button id="btn-settings" class="icon-btn" data-action="open-settings" aria-label="设置">
+          <svg class="ic"><use href="#ic-settings"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 训练 tab -->
+    <div class="tab-panel" data-tab="train">
+      <!-- 本周状态 bento -->
+      <section class="bento-card" aria-label="本周训练状态">
+        <div class="bento-head">
+          <div class="bento-head-l">
+            <span class="bento-title" id="wb-title">本周状态</span>
+            <span class="bento-mode" id="wb-mode">增肌模式</span>
+          </div>
+          <span class="bento-badge" id="wb-kcal-pill">0 千卡</span>
+        </div>
+        <div class="bento-grid">
+          <div class="bg-cell">
+            <span class="bg-ic"><svg class="ic"><use href="#ic-dumbbell"></use></svg></span>
+            <b id="wb-sets">0</b><small id="wb-sets-l">组</small>
+          </div>
+          <div class="bg-cell">
+            <span class="bg-ic"><svg class="ic"><use href="#ic-timer"></use></svg></span>
+            <b id="wb-min">0</b><small id="wb-min-l">分钟</small>
+          </div>
+          <div class="bg-cell">
+            <span class="bg-ic lime"><svg class="ic"><use href="#ic-flame"></use></svg></span>
+            <b id="wb-kcal">0</b><small id="wb-kcal-l">千卡</small>
+          </div>
+          <div class="bg-cell">
+            <span class="bg-ic blue"><svg class="ic"><use href="#ic-camera"></use></svg></span>
+            <b id="wb-ai">--</b><small id="wb-ai-l">AI 纠错</small>
+          </div>
+        </div>
+        <div id="goal-banner" class="bento-foot"></div>
+      </section>
+
+      <nav id="plan-filters" class="filter-row" aria-label="动作部位筛选">
+        <button class="chip on" data-filter="all" data-i18n="filter.all">全部</button>
+        <button class="chip" data-filter="upper" data-i18n="filter.upper">上肢</button>
+        <button class="chip" data-filter="lower" data-i18n="filter.lower">下肢</button>
+        <button class="chip" data-filter="core" data-i18n="filter.core">核心</button>
+      </nav>
+
+      <div id="plan-list" class="plan-list"></div>
+    </div>
+
+    <!-- 打卡 tab -->
+    <div class="tab-panel hidden" data-tab="checkin">
+      <div class="cal-card">
+        <div class="cal-head-row">
+          <button id="cal-prev" class="cal-nav" aria-label="上个月"><svg class="ic"><use href="#ic-chev-left"></use></svg></button>
+          <div id="cal-title" class="cal-title"></div>
+          <button id="cal-next" class="cal-nav" aria-label="下个月"><svg class="ic"><use href="#ic-chev-right"></use></svg></button>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><b id="st-days">0</b><small data-i18n="checkin.days">累计天数</small></div>
+        <div class="stat-card"><b id="st-min">0</b><small data-i18n="checkin.minutes">累计分钟</small></div>
+        <div class="stat-card"><b id="st-sets">0</b><small data-i18n="checkin.sets">完成组数</small></div>
+      </div>
+
+      <div class="sect-title" id="cal-day-title"></div>
+      <div id="today-muscles" class="tag-row"><span class="mini">这天没有训练记录</span></div>
+
+      <div class="sect-title" data-i18n="checkin.dayRecords">当日记录</div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+
+    <!-- 我的 tab -->
+    <div class="tab-panel hidden" data-tab="me">
+      <div class="profile-card">
+        <div class="pf-block">
+          <div class="pf-label" data-i18n="me.gender">性别</div>
+          <div class="pill-row">
+            <button class="opt" data-gender="male" data-i18n="me.male">男</button>
+            <button class="opt" data-gender="female" data-i18n="me.female">女</button>
+          </div>
+        </div>
+
+        <div class="pf-block">
+          <div class="pf-label" data-i18n="me.goal">训练目标</div>
+          <div class="pill-row">
+            <button class="opt wide" data-goal="fat"><span data-i18n="goal.fat">减脂</span><small data-i18n="goal.fatShort">轻哑铃·多组数</small></button>
+            <button class="opt wide" data-goal="muscle"><span data-i18n="goal.muscle">增肌</span><small data-i18n="goal.muscleShort">重哑铃·慢离心</small></button>
+          </div>
+        </div>
+
+        <div class="pf-block pf-step-row">
+          <span class="pf-label" data-i18n="me.age">年龄</span>
+          <span class="pf-stepper">
+            <button id="pf-age-minus" class="step" aria-label="减 1 岁">−</button>
+            <span class="pf-val"><b id="pf-age-val">30</b><small data-i18n="me.ageUnit">岁</small></span>
+            <button id="pf-age-plus" class="step" aria-label="加 1 岁">+</button>
+          </span>
+        </div>
+
+        <div class="pf-block pf-step-row">
+          <span class="pf-label" data-i18n="me.height">身高</span>
+          <span class="pf-stepper">
+            <button id="pf-height-minus" class="step" aria-label="减 1 cm">−</button>
+            <span class="pf-val"><b id="pf-height-val">175</b><small>cm</small></span>
+            <button id="pf-height-plus" class="step" aria-label="加 1 cm">+</button>
+          </span>
+        </div>
+
+        <div class="pf-block pf-step-row">
+          <span class="pf-label" data-i18n="me.weight">体重</span>
+          <span class="pf-stepper">
+            <button id="pf-weight-minus" class="step" aria-label="减 1 kg">−</button>
+            <span class="pf-val"><b id="pf-weight-val">70</b><small>kg</small></span>
+            <button id="pf-weight-plus" class="step" aria-label="加 1 kg">+</button>
+          </span>
+        </div>
+
+        <div class="pf-block pf-step-row">
+          <span class="pf-label" data-i18n="me.bodyFat">体脂率</span>
+          <span class="pf-stepper">
+            <button id="pf-fat-minus" class="step" aria-label="减 0.5%">−</button>
+            <span class="pf-val"><b id="pf-fat-val">18.0</b><small>%</small></span>
+            <button id="pf-fat-plus" class="step" aria-label="加 0.5%">+</button>
+          </span>
+        </div>
+
+        <div class="pf-block pf-hrline">
+          <span class="pf-label" data-i18n="me.hrMax">心率上限</span>
+          <span class="hr-max" id="pf-hrmax">--</span>
+        </div>
+
+        <div class="bmi-row">
+          <div><b id="pf-bmi">--</b><small>BMI</small></div>
+          <div class="bmi-note" id="pf-bmi-note"></div>
+        </div>
+
+        <!-- 体型评估：BMI × 体脂率 联合判断 -->
+        <div id="body-assess" class="assess-card">
+          <div class="assess-head">
+            <span class="assess-label" data-i18n="me.assess">体型评估</span>
+            <span id="assess-tag" class="assess-tag">--</span>
+          </div>
+          <div id="assess-detail" class="assess-detail"></div>
+          <div id="assess-advice" class="assess-advice"></div>
+        </div>
+      </div>
+
+      <div class="sect-title" data-i18n="me.quick">快捷入口</div>
+      <div class="quick-list">
+        <button class="quick" data-action="open-settings">
+          <span class="q-left"><svg class="ic dim"><use href="#ic-settings"></use></svg><span data-i18n="me.quickSettings">大模型 / 动作库设置</span></span>
+          <svg class="ic chev"><use href="#ic-chev-right"></use></svg>
+        </button>
+        <button class="quick" data-action="goto-checkin">
+          <span class="q-left"><svg class="ic dim"><use href="#ic-calendar"></use></svg><span data-i18n="me.quickCheckin">查看打卡记录</span></span>
+          <svg class="ic chev"><use href="#ic-chev-right"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 底部悬浮胶囊导航 -->
+    <nav class="tabbar">
+      <button class="tb on" data-tab-btn="train">
+        <svg class="ic"><use href="#ic-pulse"></use></svg>
+        <span data-i18n="home.train">训练</span>
+      </button>
+      <button class="tb" data-tab-btn="checkin">
+        <svg class="ic"><use href="#ic-calendar"></use></svg>
+        <span data-i18n="home.checkin">打卡</span>
+      </button>
+      <button class="tb" data-tab-btn="me">
+        <svg class="ic"><use href="#ic-person"></use></svg>
+        <span data-i18n="home.me">我的</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ================= 训练视图（相机） ================= -->
+  <section id="view-train" class="view hidden">
+
+    <!-- 顶部纯黑安全区：单行 HUD -->
+    <header class="tr-top">
+      <button class="tr-round" data-action="back-home" aria-label="返回">
+        <svg class="ic"><use href="#ic-chev-left"></use></svg>
+      </button>
+
+      <div id="island" class="tr-island">
+        <span class="tr-dot" id="tr-dot"></span>
+        <span class="tr-count"><b id="reps-big">00</b><i>/</i><em id="target-big">15</em></span>
+        <span id="status-tag" class="tr-tag" data-i18n="cam.readyTag">准备中</span>
+        <span id="kcal-hud" class="tr-hr hidden"><b id="kcal-hud-v">0</b><i>kcal</i></span>
+        <span id="island-text" class="tr-sub"></span>
+      </div>
+
+      <button class="tr-round" id="btn-demo-hud" data-action="demo-current" data-demo-btn aria-label="示范">
+        <svg class="ic"><use href="#ic-play"></use></svg>
+      </button>
+    </header>
+
+    <!-- Ready 态第二行：动作选择 / 目标次数 / 就绪提示 / 倾角 -->
+    <div id="bar-ready" class="tr-ready">
+      <div class="tr-selrow">
+        <select id="exercise" class="tr-sel" aria-label="选择动作"></select>
+        <span class="tr-sep"></span>
+        <select id="target" class="tr-sel tr-target" aria-label="目标次数"></select>
+      </div>
+      <div id="ready-sub" class="tr-hintline"></div>
+      <div id="tilt-chip" class="tilt-chip hidden"><span class="tc-dot"></span><span id="tilt-txt">--</span></div>
+    </div>
+
+    <!-- 中部：居中的 3:4 视频卡片 -->
+    <main class="tr-stage">
+            <!-- 实时心率：大心形 + 中心 BPM（仅连接时显示） -->
+      <button class="hr-orb hidden" id="hr-orb" type="button" aria-label="实时心率">
+        <svg class="orb-heart" viewBox="0 0 100 92" aria-hidden="true">
+          <path class="orb-path" d="M50 88S6 60 6 32.5C6 15.5 20 6 32.5 6 41 6 46.5 10.5 50 16c3.5-5.5 9-10 17.5-10C80 6 94 15.5 94 32.5 94 60 50 88 50 88z"/>
+        </svg>
+        <span class="orb-in">
+          <b id="orb-bpm">--</b>
+          <i>BPM</i>
+        </span>
+        <span class="orb-zone" id="orb-zone"></span>
+      </button>
+
+      <div class="tr-card" id="cam-card">
+        <video id="cam" playsinline muted autoplay></video>
+        <div id="cam-shade"></div>
+        <canvas id="overlay"></canvas>
+
+        <!-- 四角框线：严格锚定在 3:4 卡片内部 -->
+        <svg id="frame-corners" class="corner" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 10 V0 H10" />
+          <path d="M90 0 H100 V10" />
+          <path d="M100 90 V100 H90" />
+          <path d="M10 100 H0 V90" />
+        </svg>
+
+        <!-- 电子水平仪：限定在卡片内 -->
+        <div id="level" class="level" aria-hidden="true">
+          <div class="level-base"></div>
+          <div id="level-bar" class="level-bar"></div>
+          <div id="level-badge" class="level-badge">
+            <span id="level-deg">0°</span>
+            <span id="level-text">请左右调平手机</span>
+          </div>
+        </div>
+
+        <!-- 示范画中画：有视频播循环视频，无视频显示白模小图 -->
+        <button class="tr-pip" id="btn-pip" data-action="demo-current" data-demo-btn aria-label="示范">
+          <video id="pip-video" class="pip-video hidden" playsinline muted loop autoplay></video>
+          <img id="pip-img" src="/demos/images/dumbbell_squat.webp" alt="" />
+          <span class="pip-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>
+          </span>
+        </button>
+
+        <div id="hr-warn" class="hr-warn" aria-live="assertive"></div>
+
+        <div id="cue" class="cue"></div>
+
+        <div id="telemetry" class="telemetry hidden">
+          <div class="row angles"><span id="angles">膝 -- · 髋 -- · 肘 --</span><span id="state2" class="st">待机</span></div>
+          <div class="row rulehud"><span id="hud-rule">规则：--</span></div>
+          <div class="row meta">
+            <span id="fps">-- fps</span>
+            <span id="poses">-- 人</span>
+            <span id="state">待机</span>
+            <span id="view">--</span>
+          </div>
+        </div>
+      </div>
+      <div id="hint" class="hint hidden"></div>
+    </main>
+
+    <!-- 底部纯黑操控台：两行 -->
+    <footer class="tr-bottom">
+      <div id="plan-progress" class="tr-planline hidden"></div>
+      <div class="tr-caption" id="tr-caption">哑铃深蹲 · 第 1/4 组 × 10 次</div>
+      <button id="start" class="tr-btn" data-i18n="cam.start">开始本组</button>
+      <button id="stop" class="tr-btn hidden" disabled data-i18n="cam.stop">结束本组</button>
+      <div id="auto-note" class="auto-note hidden">目标已到，正在收组…</div>
+    </footer>
+
+    <!-- 组间休息倒计时 -->
+    <div id="rest" class="rest hidden">
+      <div class="rest-box">
+        <div class="rest-label">组间休息</div>
+        <div id="rest-count" class="rest-count">30</div>
+        <div id="rest-next" class="rest-next">下一组：哑铃深蹲</div>
+        <button id="rest-skip" class="ghost tiny" data-action="skip-rest">跳过休息</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 组末复盘抽屉 ============ -->
+  <section id="coach" class="sheet hidden">
+    <div class="sheet-grab"></div>
+    <div class="review-head">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52" />
+        <circle id="ring-fg" class="ring-fg" cx="60" cy="60" r="52" />
+      </svg>
+      <div class="review-stats">
+        <div class="stat"><b id="rv-reps">0</b><small data-i18n="review.reps">完成次数</small></div>
+        <div class="stat"><b id="rv-avg">–</b><small data-i18n="review.avg">平均单次</small></div>
+        <div class="stat"><b id="rv-cues">0</b><small data-i18n="review.cues">红线次数</small></div>
+      </div>
+    </div>
+
+    <div class="tts-card">
+      <div class="tts-label" data-i18n="review.tts">🔊 教练口播</div>
+      <div id="rv-tts" class="tts-text">…</div>
+      <button id="rv-replay" class="ghost tiny" data-i18n="review.replay">重听语音</button>
+    </div>
+    <div id="coach-text" class="coach-text">…</div>
+    <div class="sheet-actions">
+      <button id="again" class="primary big">再来一组</button>
+      <button id="switch-ex" class="ghost" data-i18n="review.end">终止练习</button>
+    </div>
+  </section>
+
+  <!-- ============ 动作示范模态 ============ -->
+  <div id="demo-modal" class="modal-mask hidden">
+    <div class="modal-box demo-box">
+      <div class="demo-head">
+        <h3 id="demo-title"></h3>
+        <button class="iconbtn" data-action="close-demo"><svg class="ic"><use href="#ic-close"></use></svg></button>
+      </div>
+      <div class="demo-stage" id="demo-stage"></div>
+      <div id="demo-points" class="demo-points"></div>
+      <button class="primary big" data-action="close-demo" data-i18n="common.gotIt">知道了</button>
+    </div>
+  </div>
+
+  <!-- ============ 心率设备抽屉 ============ -->
+  <div id="hr-mask" class="drawer-mask hidden"></div>
+  <aside id="hr-drawer" class="drawer hr-drawer hidden" aria-label="心率设备">
+    <div class="drawer-head">
+      <h3 data-i18n="hr.title">心率设备</h3>
+      <button id="hr-close" class="iconbtn"><svg class="ic"><use href="#ic-close"></use></svg></button>
+    </div>
+
+    <div id="hr-status" class="hr-status"></div>
+
+    <div class="dsec">
+      <h4 data-i18n="hr.nearby">附近的设备</h4>
+      <div id="hr-list" class="hr-list"></div>
+      <div id="hr-empty" class="hr-empty" data-i18n="hr.scanning">正在搜索心率设备…</div>
+      <label class="hr-showall">
+        <input type="checkbox" id="hr-showall" />
+        <span data-i18n="hr.showAll">显示全部附近蓝牙设备</span>
+      </label>
+    </div>
+
+    <div id="hr-bound" class="dsec hidden">
+      <h4 data-i18n="hr.bound">已连接</h4>
+      <div class="keyrow">
+        <button id="hr-disconnect" class="ghost" data-i18n="hr.disconnect">断开</button>
+        <button id="hr-forget" class="ghost" data-i18n="hr.forget">忘记设备</button>
+      </div>
+    </div>
+
+    <p class="hr-hint" data-i18n="hr.tip">手环请先在设备端开启心率广播</p>
+    <div class="drawer-actions">
+      <button id="hr-rescan" class="primary" data-i18n="hr.rescan">重新搜索</button>
+    </div>
+  </aside>
+
+  <!-- ============ 设置抽屉 ============ -->
+  <div id="drawer-mask" class="drawer-mask hidden"></div>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3 data-i18n="set.title">设置</h3>
+      <button id="drawer-close" class="iconbtn"><svg class="ic"><use href="#ic-close"></use></svg></button>
+    </div>
+
+    <!-- 语言：下拉选择器（对齐 Stitch 版式） -->
+    <section class="dsec drow">
+      <label for="lang-select" class="drow-label" data-i18n="set.language">语言 / Language</label>
+      <select id="lang-select" class="dselect" aria-label="Language"></select>
+    </section>
+
+    <!-- 设备：蓝牙心率带 / 手环 -->
+    <section class="dsec">
+      <h4 data-i18n="set.devices">设备</h4>
+      <button class="quick hr-entry" id="hr-entry" type="button">
+        <span class="q-left">
+          <svg class="ic dim"><use href="#ic-heart"></use></svg>
+          <span data-i18n="hr.title">心率设备</span>
+        </span>
+        <span class="hr-entry-r">
+          <span id="hr-entry-state" class="hr-entry-state" data-i18n="hr.notConnected">未连接</span>
+          <svg class="ic chev"><use href="#ic-chev-right"></use></svg>
+        </span>
+      </button>
+    </section>
+
+    <section class="dsec">
+      <h4 data-i18n="set.llm">大模型（组末复盘）</h4>
+      <div id="prov-wall" class="prov-wall"></div>
+
+      <label>API Key
+        <span class="keyrow">
+          <input id="ai-key" type="password" placeholder="粘贴 Key，可多个" data-i18n-ph="set.keyPlaceholder" />
+          <button id="key-eye" class="ghost tiny" type="button" data-i18n="set.show">显示</button>
+        </span>
+      </label>
+      <p class="mini" data-i18n="set.keyHint">支持多 Key 轮换：用逗号或换行分隔，报错/限流自动换下一个</p>
+
+      <label><span data-i18n="set.model">模型</span>
+        <span class="keyrow">
+          <select id="ai-model-sel"></select>
+          <button id="btn-models" class="ghost tiny" type="button" data-i18n="set.fetchModels">获取模型</button>
+          <button id="btn-manual" class="ghost tiny" type="button" data-i18n="set.manual">手动</button>
+        </span>
+      </label>
+      <input id="ai-model" class="hidden" placeholder="手动输入模型名" data-i18n-ph="set.modelPlaceholder" />
+
+      <label><span data-i18n="set.base">接口地址</span><input id="ai-base" placeholder="https://..." /></label>
+
+      <div class="dinline">
+        <a id="key-link" class="keylink" target="_blank" rel="noreferrer" data-i18n="set.keyLink">去官网申请 Key ↗</a>
+        <span id="ai-state" class="mini"></span>
+      </div>
+
+      <button id="ai-test-save" class="primary big block" data-i18n="set.testSave">测试并保存</button>
+    </section>
+
+    <section class="dsec">
+      <h4 data-i18n="set.others">其它</h4>
+      <label class="dswitch"><input id="dbg-toggle" type="checkbox" /> <span data-i18n="set.debug">显示调试遥测（FPS / 角度）</span></label>
+      <label class="dswitch"><input id="dual" type="checkbox" checked /> <span data-i18n="set.dual">双视角（真人 + 镜面反射）</span></label>
+      <div class="dinline">
+        <button id="test-sound" class="ghost tiny" data-i18n="set.sound">🔊 测试声音</button>
+        <button id="mute" class="ghost tiny" title="语音播报">🔊</button>
+      </div>
+    </section>
+
+    <div class="drawer-actions">
+      <button id="ai-cancel" class="primary block" data-i18n="common.done">完成</button>
+    </div>
+  </aside>
+</div>
+
+<!-- 引擎内部仍会读【height】，真实值由「我的」页档案同步到这里 -->
+<input id="height" type="hidden" value="175" />
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

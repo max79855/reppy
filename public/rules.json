@@ -1,0 +1,3085 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-06 01:26:53",
+  "app": {
+    "name": "Jiansheng AI Coach",
+    "version": "2.0.0-prototype"
+  },
+  "global": {
+    "persist_frames": 3,
+    "cooldown_s": 15.0,
+    "target_reps": 15,
+    "target_options": [
+      10,
+      12,
+      15,
+      20
+    ],
+    "priority_order": [
+      "safety",
+      "tempo",
+      "count"
+    ],
+    "anti_cheat": {
+      "bounce_pause_s": 0.15,
+      "swing_deg": 8.0,
+      "shrug_cm": 3.0,
+      "halflift_ratio": 0.75,
+      "asym_cm": 4.0,
+      "confirm_after_clean": 2,
+      "confirm_cooldown_s": 30
+    },
+    "max_cue_chars": 15,
+    "one_per_frame": true,
+    "vis_min": 0.45,
+    "vis_min_anchor": 0.3,
+    "torso_lean_valid_max": 110.0,
+    "silent_top_ratio": 0.25,
+    "mirror_side": "right"
+  },
+  "exercises": {
+    "lateral_raise": {
+      "id": "lateral_raise",
+      "cn": "侧平举 + 前平举",
+      "form": "手肘微屈锁死，举至齐肩即停，躯干直立",
+      "view": "正面或 45° 前侧，双侧肩肘腕可见",
+      "driver": "arm_elev_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "手腕高过肩膀（肩峰撞击）",
+          "metric": "wrist_above_shoulder",
+          "op": ">",
+          "thr": 2.0,
+          "unit": "cm",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Wrist above shoulder (impingement risk)"
+        },
+        {
+          "id": "R2",
+          "name": "躯干后仰借力",
+          "metric": "torso_lean",
+          "op": ">",
+          "thr": 10.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Leaning back to cheat"
+        },
+        {
+          "id": "R3",
+          "name": "下放自由落体（离心失控）",
+          "metric": "ecc_s",
+          "op": "<",
+          "thr": 0.6,
+          "unit": "s",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Free-fall lowering (no eccentric control)"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "举到齐肩就行，身体别后仰",
+          "chars": 12,
+          "audio": "/audio/6da30c5b04.mp3"
+        },
+        "R2": {
+          "text": "举到齐肩就行，身体别后仰",
+          "chars": 12,
+          "audio": "/audio/6da30c5b04.mp3"
+        },
+        "R3": {
+          "text": "下放慢一点，数两秒",
+          "chars": 9,
+          "audio": "/audio/ece3a1cff5.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 1.5,
+        "rep_min_s": 2.5,
+        "target_s": "2.5–3.5",
+        "label": "基础动作",
+        "tier": "basic"
+      },
+      "escalate": {
+        "R2": "lean"
+      },
+      "setup_cue": "setup::lateral_raise",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "torso_lean",
+          "op": "<",
+          "thr": 25,
+          "fix": "upright"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 18,
+        "driver": "arm_elev_mean",
+        "trough": 10.26,
+        "peak": 100.09,
+        "amplitude": {
+          "median": 90.1,
+          "p10": 65.51,
+          "p90": 103.92,
+          "n": 18
+        },
+        "half_cycle_s": 1.0,
+        "series": {
+          "arm_elev_mean": {
+            "median": 27.7,
+            "p10": 10.25,
+            "p90": 99.34,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 167.01,
+            "p10": 132.43,
+            "p90": 173.62,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 175.61,
+            "p10": 172.56,
+            "p90": 177.85,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 178.06,
+            "p10": 176.31,
+            "p90": 179.62,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 1.39,
+            "p10": 0.3,
+            "p90": 2.82,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 177.33,
+            "p10": 172.29,
+            "p90": 179.58,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 0.64,
+            "p10": 0.13,
+            "p90": 1.78,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -31.99,
+            "p10": -51.81,
+            "p90": 4.43,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": -13.55,
+            "p10": -24.06,
+            "p90": 3.45,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 2.75,
+            "p10": 0.12,
+            "p90": 4.85,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 2.62,
+            "p10": 0.53,
+            "p90": 7.82,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 1.91,
+            "p10": 0.43,
+            "p90": 5.23,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/lateral_raise.webp",
+        "video": "/demos/videos/lateral_raise.mp4",
+        "highlight_muscles": [
+          "三角肌中束"
+        ],
+        "videoMute": "/demos/videos/lateral_raise_mute.mp4"
+      },
+      "cue_text": "站姿微屈肘，沉肩不耸肩。呼气先向两侧平举至肩高，缓慢下放后再向前平举至与肩齐平，全程核心收紧，切忌借力甩腰。",
+      "cue_audio": "/audio/cue_lateral_raise.mp3"
+    },
+    "russian_twist": {
+      "id": "russian_twist",
+      "cn": "俄罗斯旋转",
+      "form": "脊柱延展微后倾，胸椎带动双肩旋转，髋膝稳定",
+      "view": "正面 3/4 视角，能看清双肩与双膝",
+      "driver": "shoulder_line",
+      "priority": [
+        "R1",
+        "R3",
+        "R2"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "下背弓起（塌腰）",
+          "metric": "neck_back",
+          "op": "<",
+          "thr": 150.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Lower back arches (sagging)"
+        },
+        {
+          "id": "R2",
+          "name": "只甩手臂不转胸",
+          "metric": "twist_arm_only",
+          "op": ">",
+          "thr": 15.0,
+          "unit": "cm",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Arms swing without chest rotation"
+        },
+        {
+          "id": "R3",
+          "name": "膝盖左右大幅晃动",
+          "metric": "knee_sway",
+          "op": ">",
+          "thr": 6.0,
+          "unit": "cm",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Knees wobbling side to side"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "挺直腰背，用胸口带动转身",
+          "chars": 12,
+          "audio": "/audio/7aa176c7ca.mp3"
+        },
+        "R2": {
+          "text": "挺直腰背，用胸口带动转身",
+          "chars": 12,
+          "audio": "/audio/7aa176c7ca.mp3"
+        },
+        "R3": {
+          "text": "腿稳住，膝盖别晃",
+          "chars": 8,
+          "audio": "/audio/bc5bcec05d.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 1.5,
+        "rep_min_s": 2.5,
+        "target_s": "2.5–3.5",
+        "label": "基础动作",
+        "tier": "basic"
+      },
+      "escalate": {
+        "R1": "back"
+      },
+      "setup_cue": "setup::russian_twist",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "torso_lean",
+          "op": "<",
+          "thr": 25,
+          "fix": "upright"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 27,
+        "driver": "shoulder_line",
+        "trough": 19.53,
+        "peak": 76.13,
+        "amplitude": {
+          "median": 53.48,
+          "p10": 40.86,
+          "p90": 59.63,
+          "n": 27
+        },
+        "half_cycle_s": 0.6,
+        "series": {
+          "arm_elev_mean": {
+            "median": 12.26,
+            "p10": 3.95,
+            "p90": 37.86,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 44.54,
+            "p10": 24.3,
+            "p90": 104.01,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 78.07,
+            "p10": 22.56,
+            "p90": 82.38,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 56.18,
+            "p10": 9.49,
+            "p90": 66.14,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 19.93,
+            "p10": 8.97,
+            "p90": 23.95,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 160.16,
+            "p10": 152.73,
+            "p90": 174.33,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 6.59,
+            "p10": 1.81,
+            "p90": 18.53,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -12.1,
+            "p10": -30.72,
+            "p90": -4.75,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": 13.58,
+            "p10": -1.36,
+            "p90": 18.2,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 280.16,
+            "p10": 0.0,
+            "p90": 816.16,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 40.8,
+            "p10": 14.81,
+            "p90": 80.37,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 79.18,
+            "p10": 22.36,
+            "p90": 87.93,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/russian_twist.webp",
+        "video": "/demos/videos/russian_twist.mp4",
+        "highlight_muscles": [
+          "腹斜肌",
+          "腹直肌"
+        ],
+        "videoMute": "/demos/videos/russian_twist_mute.mp4"
+      },
+      "cue_text": "坐姿躯干后倾约四十五度、背部打直，双脚微离地。双手合握一只哑铃，呼气收紧核心带动肩胸向左右轮流转体，避免只甩手臂不转躯干。",
+      "cue_audio": "/audio/cue_russian_twist.mp3"
+    },
+    "bent_over_row": {
+      "id": "bent_over_row",
+      "cn": "俯身划船",
+      "form": "髋屈俯身，背部全程平直，拉向髋部两侧",
+      "view": "侧面或 45° 前侧，可见躯干与背线",
+      "driver": "elbow_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "腰椎反弓或驼背",
+          "metric": "neck_back",
+          "op": "<",
+          "thr": 120.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Lower back over-arched or rounded"
+        },
+        {
+          "id": "R2",
+          "name": "拉起时上身大幅起身借力",
+          "metric": "torso_lean_delta",
+          "op": ">",
+          "thr": 12.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Torso heaves up to help the pull"
+        },
+        {
+          "id": "R3",
+          "name": "离心下放过快",
+          "metric": "ecc_s",
+          "op": "<",
+          "thr": 0.6,
+          "unit": "s",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Lowering too fast"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "收紧核心，背部保持平直",
+          "chars": 11,
+          "audio": "/audio/a4d4cbaa66.mp3"
+        },
+        "R2": {
+          "text": "别起身，只动手臂",
+          "chars": 8,
+          "audio": "/audio/4d51ed6d09.mp3"
+        },
+        "R3": {
+          "text": "下放慢一点，数两秒",
+          "chars": 9,
+          "audio": "/audio/ece3a1cff5.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 1.5,
+        "rep_min_s": 2.5,
+        "target_s": "2.5–3.5",
+        "label": "基础动作",
+        "tier": "basic"
+      },
+      "escalate": {
+        "R1": "back",
+        "R2": "lean"
+      },
+      "setup_cue": "setup::bent_over_row",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "hip_angle",
+          "op": "<",
+          "thr": 150,
+          "fix": "upright"
+        },
+        {
+          "metric": "neck_back",
+          "op": ">",
+          "thr": 150,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 14,
+        "driver": "elbow_mean",
+        "trough": 84.59,
+        "peak": 177.25,
+        "amplitude": {
+          "median": 93.26,
+          "p10": 79.82,
+          "p90": 98.41,
+          "n": 14
+        },
+        "half_cycle_s": 1.2,
+        "series": {
+          "arm_elev_mean": {
+            "median": 42.44,
+            "p10": 15.33,
+            "p90": 65.1,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 155.61,
+            "p10": 83.69,
+            "p90": 177.18,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 166.66,
+            "p10": 150.35,
+            "p90": 174.45,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 116.36,
+            "p10": 23.62,
+            "p90": 136.02,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 51.22,
+            "p10": 33.33,
+            "p90": 152.66,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 160.98,
+            "p10": 140.82,
+            "p90": 176.89,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 1.59,
+            "p10": 0.25,
+            "p90": 29.08,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -34.99,
+            "p10": -59.08,
+            "p90": -23.17,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": -24.15,
+            "p10": -26.89,
+            "p90": -18.21,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 10.02,
+            "p10": 6.04,
+            "p90": 32.02,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 63.16,
+            "p10": 13.98,
+            "p90": 84.48,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 31.0,
+            "p10": 3.94,
+            "p90": 74.98,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/bent_over_row.webp",
+        "video": "/demos/videos/bent_over_row.mp4",
+        "highlight_muscles": [
+          "背阔肌",
+          "菱形肌",
+          "三角肌后束"
+        ],
+        "videoMute": "/demos/videos/bent_over_row_mute.mp4"
+      },
+      "cue_text": "微屈膝俯身约四十五度，背部挺直不弓腰。呼气大臂贴紧身体两侧，将哑铃向腰腹方向拉起并夹紧肩胛骨，吸气缓慢下放控制离心。",
+      "cue_audio": "/audio/cue_bent_over_row.mp3"
+    },
+    "high_knee_press": {
+      "id": "high_knee_press",
+      "cn": "高抬腿肩推",
+      "form": "骨盆中立，大臂微前倾约 45°，顶峰腕肘肩垂直",
+      "view": "正面，可见双肩、双髋与抬起的膝",
+      "driver": "arm_elev_mean",
+      "priority": [
+        "R1",
+        "R3",
+        "R2"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "顶峰塌腰后仰",
+          "metric": "torso_lean",
+          "op": ">",
+          "thr": 12.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Lower back sags and leans back at the top"
+        },
+        {
+          "id": "R2",
+          "name": "单侧耸肩",
+          "metric": "shoulder_tilt",
+          "op": ">",
+          "thr": 5.0,
+          "unit": "cm",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "One shoulder shrugs"
+        },
+        {
+          "id": "R3",
+          "name": "抬腿时骨盆严重侧倾",
+          "metric": "hip_line",
+          "op": ">",
+          "thr": 30.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Pelvis tilts hard when the knee lifts"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "肋骨下压别塌腰，顶峰稳住",
+          "chars": 12,
+          "audio": "/audio/4d37c84932.mp3"
+        },
+        "R2": {
+          "text": "两边肩膀一样高",
+          "chars": 7,
+          "audio": "/audio/ac00625399.mp3"
+        },
+        "R3": {
+          "text": "骨盆摆正，别歪",
+          "chars": 7,
+          "audio": "/audio/a153f0a429.mp3"
+        }
+      },
+      "phases": [
+        {
+          "name": "抬腿到位",
+          "metric": "knee_mean",
+          "op": "<",
+          "thr": 110.0,
+          "unit": "°"
+        },
+        {
+          "name": "推举到顶",
+          "metric": "arm_elev_mean",
+          "op": ">",
+          "thr": 150.0,
+          "unit": "°"
+        }
+      ],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 2.0,
+        "rep_min_s": 3.0,
+        "target_s": "3.0–4.0",
+        "label": "复合动作",
+        "tier": "compound"
+      },
+      "escalate": {
+        "R1": "lean",
+        "R2": "tilt"
+      },
+      "setup_cue": "setup::high_knee_press",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "torso_lean",
+          "op": "<",
+          "thr": 25,
+          "fix": "upright"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 22,
+        "driver": "arm_elev_mean",
+        "trough": 20.62,
+        "peak": 167.0,
+        "amplitude": {
+          "median": 147.98,
+          "p10": 138.36,
+          "p90": 154.17,
+          "n": 22
+        },
+        "half_cycle_s": 0.5,
+        "series": {
+          "arm_elev_mean": {
+            "median": 133.95,
+            "p10": 16.53,
+            "p90": 169.58,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 121.37,
+            "p10": 17.31,
+            "p90": 167.7,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 144.85,
+            "p10": 106.09,
+            "p90": 170.45,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 167.42,
+            "p10": 146.07,
+            "p90": 178.51,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 4.89,
+            "p10": 2.29,
+            "p90": 6.94,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 176.89,
+            "p10": 171.6,
+            "p90": 179.45,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 0.91,
+            "p10": 0.15,
+            "p90": 2.31,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": 26.3,
+            "p10": 4.08,
+            "p90": 43.11,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": 22.53,
+            "p10": 19.84,
+            "p90": 24.75,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 3.02,
+            "p10": 0.0,
+            "p90": 46.42,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 4.69,
+            "p10": 0.86,
+            "p90": 14.67,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 19.04,
+            "p10": 4.66,
+            "p90": 39.09,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/high_knee_press.webp",
+        "video": "/demos/videos/high_knee_press.mp4",
+        "highlight_muscles": [
+          "髋屈肌",
+          "核心",
+          "三角肌"
+        ],
+        "videoMute": "/demos/videos/high_knee_press_mute.mp4"
+      },
+      "cue_text": "单腿直立踩稳，另一侧膝盖高抬超过髋部高度；双臂对握哑铃、掌心相对垂直于身体，呼气向上推举过头顶，收紧核心保持单腿平衡。",
+      "cue_audio": "/audio/cue_high_knee_press.mp3"
+    },
+    "reverse_lunge_raise": {
+      "id": "reverse_lunge_raise",
+      "cn": "后弓步抬举",
+      "form": "上身直立，后膝垂直下沉，前大腿平行地面",
+      "view": "正面或 45°，前腿膝踝同框",
+      "driver": "knee_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "前膝严重内扣",
+          "metric": "valgus_max",
+          "op": ">",
+          "thr": 13.0,
+          "unit": "cm",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Front knee caves in badly"
+        },
+        {
+          "id": "R2",
+          "name": "上身过度前倾",
+          "metric": "torso_lean",
+          "op": ">",
+          "thr": 20.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Torso leans too far forward"
+        },
+        {
+          "id": "R3",
+          "name": "抬举时躯干晃动借力",
+          "metric": "torso_lean_delta",
+          "op": ">",
+          "thr": 10.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Torso swings to help the raise"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "身体立直，前膝对准脚尖",
+          "chars": 11,
+          "audio": "/audio/f98426ad5d.mp3"
+        },
+        "R2": {
+          "text": "身体立直，前膝对准脚尖",
+          "chars": 11,
+          "audio": "/audio/f98426ad5d.mp3"
+        },
+        "R3": {
+          "text": "躯干稳住，别跟着晃",
+          "chars": 9,
+          "audio": "/audio/456334e71f.mp3"
+        }
+      },
+      "phases": [
+        {
+          "name": "弓步下沉",
+          "metric": "knee_mean",
+          "op": "<",
+          "thr": 110.0,
+          "unit": "°"
+        },
+        {
+          "name": "抬举到位",
+          "metric": "arm_elev_mean",
+          "op": ">",
+          "thr": 140.0,
+          "unit": "°"
+        }
+      ],
+      "settle": "stand",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 2.0,
+        "rep_min_s": 3.0,
+        "target_s": "3.0–4.0",
+        "label": "复合动作",
+        "tier": "compound"
+      },
+      "escalate": {
+        "R1": "knee",
+        "R2": "lean",
+        "R3": "lean"
+      },
+      "setup_cue": "setup::reverse_lunge_raise",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "stance_ratio",
+          "op": "in",
+          "thr": [
+            0.6,
+            2.0
+          ],
+          "fix": "stance_narrow"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 15,
+        "driver": "knee_mean",
+        "trough": 79.76,
+        "peak": 178.05,
+        "amplitude": {
+          "median": 98.16,
+          "p10": 84.31,
+          "p90": 101.16,
+          "n": 15
+        },
+        "half_cycle_s": 1.3,
+        "series": {
+          "arm_elev_mean": {
+            "median": 19.42,
+            "p10": 16.66,
+            "p90": 87.16,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 171.36,
+            "p10": 133.1,
+            "p90": 178.27,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 161.17,
+            "p10": 85.97,
+            "p90": 178.16,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 177.48,
+            "p10": 170.45,
+            "p90": 179.47,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 1.19,
+            "p10": 0.21,
+            "p90": 2.98,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 177.86,
+            "p10": 175.63,
+            "p90": 179.57,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 0.91,
+            "p10": 0.16,
+            "p90": 2.32,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -40.5,
+            "p10": -53.44,
+            "p90": 5.39,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": -18.09,
+            "p10": -25.87,
+            "p90": 5.89,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 8.75,
+            "p10": 0.0,
+            "p90": 24.24,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 2.89,
+            "p10": 0.54,
+            "p90": 8.04,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 3.7,
+            "p10": 0.64,
+            "p90": 16.74,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/reverse_lunge_raise.webp",
+        "video": "/demos/videos/reverse_lunge_raise.mp4",
+        "highlight_muscles": [
+          "臀大肌",
+          "股四头肌",
+          "三角肌"
+        ],
+        "videoMute": "/demos/videos/reverse_lunge_raise_mute.mp4"
+      },
+      "cue_text": "向后迈步下蹲成弓步，双膝约九十度、躯干直立不前倾；同时呼气将双臂平举至肩高，控制速度缓慢下放，保持核心稳定不晃腰。",
+      "cue_audio": "/audio/cue_reverse_lunge_raise.mp3"
+    },
+    "curtsy_lunge": {
+      "id": "curtsy_lunge",
+      "cn": "屈膝礼弓步",
+      "form": "髋部和胸口朝正前方，后脚斜后撤，前膝对准脚尖",
+      "view": "正面，双膝与胸口朝向可见",
+      "driver": "knee_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "前膝向内塌陷（膝内扣）",
+          "metric": "valgus_max",
+          "op": ">",
+          "thr": 9.3,
+          "unit": "cm",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Front knee collapsing inward"
+        },
+        {
+          "id": "R2",
+          "name": "躯干跟着后腿一起扭转",
+          "metric": "shoulder_rot",
+          "op": ">",
+          "thr": 12.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Torso twists along with the back leg"
+        },
+        {
+          "id": "R3",
+          "name": "重心不稳、后撤步过大",
+          "metric": "knee_mean",
+          "op": "<",
+          "thr": 70.0,
+          "unit": "°",
+          "sev": "低",
+          "phase": "any",
+          "name_en": "Off balance, step back too large"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "胸口朝正前方，膝盖别内扣",
+          "chars": 12,
+          "audio": "/audio/5dcd2e66ab.mp3"
+        },
+        "R2": {
+          "text": "胸口朝正前方，膝盖别内扣",
+          "chars": 12,
+          "audio": "/audio/5dcd2e66ab.mp3"
+        },
+        "R3": {
+          "text": "后撤小一点",
+          "chars": 5,
+          "audio": "/audio/2977138718.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "stand",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 2.0,
+        "rep_min_s": 3.0,
+        "target_s": "3.0–4.0",
+        "label": "复合动作",
+        "tier": "compound"
+      },
+      "escalate": {
+        "R1": "knee"
+      },
+      "setup_cue": "setup::curtsy_lunge",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "stance_ratio",
+          "op": "in",
+          "thr": [
+            0.6,
+            2.0
+          ],
+          "fix": "stance_narrow"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 16,
+        "driver": "knee_mean",
+        "trough": 81.43,
+        "peak": 178.43,
+        "amplitude": {
+          "median": 97.13,
+          "p10": 82.93,
+          "p90": 103.65,
+          "n": 16
+        },
+        "half_cycle_s": 1.3,
+        "series": {
+          "arm_elev_mean": {
+            "median": 20.94,
+            "p10": 17.45,
+            "p90": 33.94,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 18.55,
+            "p10": 15.95,
+            "p90": 34.12,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 151.24,
+            "p10": 88.94,
+            "p90": 178.31,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 175.56,
+            "p10": 154.41,
+            "p90": 179.16,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 1.34,
+            "p10": 0.2,
+            "p90": 8.52,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 178.28,
+            "p10": 175.54,
+            "p90": 179.62,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 2.03,
+            "p10": 0.57,
+            "p90": 3.42,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -3.18,
+            "p10": -5.9,
+            "p90": -0.89,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": 18.58,
+            "p10": 15.58,
+            "p90": 22.01,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 5.25,
+            "p10": 0.0,
+            "p90": 28.34,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 7.09,
+            "p10": 1.91,
+            "p90": 16.97,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 6.88,
+            "p10": 1.23,
+            "p90": 17.88,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/curtsy_lunge.webp",
+        "video": "/demos/videos/curtsy_lunge.mp4",
+        "highlight_muscles": [
+          "臀中肌",
+          "股四头肌"
+        ],
+        "videoMute": "/demos/videos/curtsy_lunge_mute.mp4"
+      },
+      "cue_text": "双手捧住哑铃贴紧胸前，躯干微倾保持稳定。一条腿斜向后交叉跨步下蹲，后膝微悬空不磕地，前脚踩实，呼气用前侧臀腿发力蹬起。",
+      "cue_audio": "/audio/cue_curtsy_lunge.mp3"
+    },
+    "curl_press": {
+      "id": "curl_press",
+      "cn": "弯举推肩",
+      "form": "先正手双侧同时弯举至肩前，再转反手顺势推举过头，核心收紧、腰椎中立",
+      "view": "正面或 45° 前侧，可见双侧肘、肩、腕与躯干轮廓",
+      "driver": "elbow_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "弯举荡哑铃甩腰",
+          "metric": "torso_lean_delta",
+          "op": ">",
+          "thr": 10.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Swinging the dumbbells with your lower back"
+        },
+        {
+          "id": "R2",
+          "name": "推举顶峰腰椎反弓",
+          "metric": "neck_back",
+          "op": "<",
+          "thr": 165.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Lower back over-arched at the top of the press"
+        },
+        {
+          "id": "R3",
+          "name": "离心下放过快",
+          "metric": "ecc_s",
+          "op": "<",
+          "thr": 0.6,
+          "unit": "s",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Lowering too fast"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "大臂夹紧别甩腰，慢放控制",
+          "chars": 12,
+          "audio": "/audio/f2574b89c8.mp3"
+        },
+        "R2": {
+          "text": "肋骨下压，别塌腰",
+          "chars": 8,
+          "audio": "/audio/b6f861d506.mp3"
+        },
+        "R3": {
+          "text": "大臂夹紧别甩腰，慢放控制",
+          "chars": 12,
+          "audio": "/audio/f2574b89c8.mp3"
+        }
+      },
+      "phases": [
+        {
+          "name": "弯举到顶",
+          "metric": "elbow_mean",
+          "op": "<",
+          "thr": 60.0,
+          "unit": "°"
+        },
+        {
+          "name": "推举到顶",
+          "metric": "arm_elev_mean",
+          "op": ">",
+          "thr": 150.0,
+          "unit": "°"
+        }
+      ],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 2.0,
+        "rep_min_s": 3.0,
+        "target_s": "3.0–4.0",
+        "label": "复合动作",
+        "tier": "compound"
+      },
+      "escalate": {
+        "R1": "lean",
+        "R2": "back"
+      },
+      "setup_cue": "setup::curl_press",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "torso_lean",
+          "op": "<",
+          "thr": 25,
+          "fix": "upright"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 19,
+        "driver": "elbow_mean",
+        "trough": 15.12,
+        "peak": 167.69,
+        "amplitude": {
+          "median": 152.9,
+          "p10": 147.9,
+          "p90": 156.8,
+          "n": 19
+        },
+        "half_cycle_s": 1.1,
+        "series": {
+          "arm_elev_mean": {
+            "median": 15.88,
+            "p10": 10.97,
+            "p90": 175.11,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 111.04,
+            "p10": 15.63,
+            "p90": 168.78,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 179.15,
+            "p10": 178.5,
+            "p90": 179.57,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 176.41,
+            "p10": 175.45,
+            "p90": 178.66,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 1.84,
+            "p10": 0.76,
+            "p90": 2.6,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 176.81,
+            "p10": 173.64,
+            "p90": 179.06,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 0.65,
+            "p10": 0.11,
+            "p90": 1.57,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": 3.64,
+            "p10": -46.93,
+            "p90": 44.85,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": 21.69,
+            "p10": -20.8,
+            "p90": 24.45,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 0.0,
+            "p10": 0.0,
+            "p90": 0.52,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 2.49,
+            "p10": 0.41,
+            "p90": 6.93,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 1.67,
+            "p10": 0.27,
+            "p90": 5.15,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/curl_press.webp",
+        "video": "/demos/videos/curl_press.mp4",
+        "highlight_muscles": [
+          "肱二头肌",
+          "三角肌",
+          "肱三头肌"
+        ],
+        "videoMute": "/demos/videos/curl_press_mute.mp4"
+      },
+      "cue_text": "双肘贴紧体侧，先同步弯举哑铃至肩前；随即顺势外展双臂、掌心转向前方，呼气垂直推举过头顶，顶峰不锁死肘关节，控制节奏原路下放。",
+      "cue_audio": "/audio/cue_curl_press.mp3"
+    },
+    "dumbbell_squat": {
+      "id": "dumbbell_squat",
+      "cn": "哑铃深蹲",
+      "form": "重心落足中，屈髋下蹲至大腿平行地面，脊柱中立",
+      "view": "正面或 45°，双膝双踝可见",
+      "driver": "knee_mean",
+      "priority": [
+        "R1",
+        "R4",
+        "R5",
+        "R3",
+        "R2"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "膝盖内扣（相对站姿基线）",
+          "metric": "valgus_rel",
+          "op": ">",
+          "thr": 10.0,
+          "unit": "cm",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Knee caving in (vs standing baseline)"
+        },
+        {
+          "id": "R2",
+          "name": "脚跟离地",
+          "metric": "heel_lift",
+          "op": ">",
+          "thr": 2.5,
+          "unit": "cm",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Heels lifting off the floor"
+        },
+        {
+          "id": "R3",
+          "name": "起身时弓背",
+          "metric": "neck_back",
+          "op": "<",
+          "thr": 160.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "ascent",
+          "name_en": "Back rounds on the way up"
+        },
+        {
+          "id": "R4",
+          "name": "上身过度前倾（相对站姿）",
+          "metric": "torso_lean_rel",
+          "op": ">",
+          "thr": 12.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Torso leans too far forward (vs standing)"
+        },
+        {
+          "id": "R5",
+          "name": "左右歪斜 / 高低肩",
+          "metric": "tilt_rel",
+          "op": ">",
+          "thr": 12.0,
+          "unit": "°",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Tilted to one side / uneven shoulders"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "膝盖往外顶，脚跟踩实地面",
+          "chars": 12,
+          "audio": "/audio/a2e9bd50c3.mp3"
+        },
+        "R2": {
+          "text": "膝盖往外顶，脚跟踩实地面",
+          "chars": 12,
+          "audio": "/audio/a2e9bd50c3.mp3"
+        },
+        "R3": {
+          "text": "起身时背别塌",
+          "chars": 6,
+          "audio": "/audio/6fe9d1c1bc.mp3"
+        },
+        "R4": {
+          "text": "胸口抬起来，上身别过度前倾",
+          "chars": 13,
+          "audio": "/audio/a3de0d0043.mp3"
+        },
+        "R5": {
+          "text": "双肩端平，身体别往一边歪",
+          "chars": 12,
+          "audio": "/audio/4e072d2004.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "stand",
+      "rule_phase": {
+        "R3": "ascent"
+      },
+      "tempo": {
+        "ecc_min_s": 1.5,
+        "rep_min_s": 2.5,
+        "target_s": "2.5–3.5",
+        "label": "基础动作",
+        "tier": "basic"
+      },
+      "escalate": {
+        "R1": "knee",
+        "R2": "heel",
+        "R3": "back",
+        "R4": "lean",
+        "R5": "tilt"
+      },
+      "setup_cue": "setup::dumbbell_squat",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "stance_ratio",
+          "op": "in",
+          "thr": [
+            0.6,
+            2.0
+          ],
+          "fix": "stance_narrow"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 19,
+        "driver": "knee_mean",
+        "trough": 99.95,
+        "peak": 179.17,
+        "amplitude": {
+          "median": 79.14,
+          "p10": 40.28,
+          "p90": 86.72,
+          "n": 19
+        },
+        "half_cycle_s": 1.0,
+        "series": {
+          "arm_elev_mean": {
+            "median": 39.81,
+            "p10": 35.01,
+            "p90": 62.14,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 23.85,
+            "p10": 20.57,
+            "p90": 30.92,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 156.94,
+            "p10": 102.34,
+            "p90": 179.18,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 170.6,
+            "p10": 102.04,
+            "p90": 179.15,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 3.74,
+            "p10": 0.17,
+            "p90": 11.94,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 175.1,
+            "p10": 165.61,
+            "p90": 179.52,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 2.46,
+            "p10": 0.36,
+            "p90": 4.96,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": 9.97,
+            "p10": 8.66,
+            "p90": 11.27,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": 19.76,
+            "p10": 17.05,
+            "p90": 22.7,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 4.76,
+            "p10": 0.0,
+            "p90": 17.59,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 9.81,
+            "p10": 1.05,
+            "p90": 18.65,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 5.7,
+            "p10": 1.76,
+            "p90": 10.54,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/dumbbell_squat.webp",
+        "video": "/demos/videos/dumbbell_squat.mp4",
+        "highlight_muscles": [
+          "股四头肌",
+          "臀大肌",
+          "核心"
+        ],
+        "videoMute": "/demos/videos/dumbbell_squat_mute.mp4"
+      },
+      "cue_text": "双脚略宽于肩，哑铃架在肩前。核心收紧、背部挺直，吸气屈髋下蹲至大腿平行地面，膝盖对准脚尖不内扣，呼气脚跟发力起身。",
+      "cue_audio": "/audio/cue_dumbbell_squat.mp3"
+    },
+    "floor_press": {
+      "id": "floor_press",
+      "cn": "哑铃地面卧推",
+      "form": "地面卧推，大臂与躯干呈 45°~70°，底端微停不反弹",
+      "view": "正面俯拍或侧面，肩肘腕可见",
+      "driver": "elbow_mean",
+      "priority": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "手肘外展接近 90°（伤肩）",
+          "metric": "arm_elev_max",
+          "op": ">",
+          "thr": 85.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Elbows flared near 90° (shoulder strain)"
+        },
+        {
+          "id": "R2",
+          "name": "手肘砸地借力反弹",
+          "metric": "bottom_pause",
+          "op": "<",
+          "thr": 0.25,
+          "unit": "s",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Elbows bounce off the floor for momentum"
+        },
+        {
+          "id": "R3",
+          "name": "离心下放过快",
+          "metric": "ecc_s",
+          "op": "<",
+          "thr": 0.5,
+          "unit": "s",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Lowering too fast"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "手肘内收45度，触地停一秒",
+          "chars": 13,
+          "audio": "/audio/3ff4399b4c.mp3"
+        },
+        "R2": {
+          "text": "手肘内收45度，触地停一秒",
+          "chars": 13,
+          "audio": "/audio/3ff4399b4c.mp3"
+        },
+        "R3": {
+          "text": "慢放控制两秒",
+          "chars": 6,
+          "audio": "/audio/d6d714dd1b.mp3"
+        }
+      },
+      "phases": [],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 1.5,
+        "rep_min_s": 2.5,
+        "target_s": "2.5–3.5",
+        "label": "基础动作",
+        "tier": "basic"
+      },
+      "escalate": {},
+      "setup_cue": "setup::floor_press",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "torso_lean",
+          "op": "<",
+          "thr": 25,
+          "fix": "upright"
+        },
+        {
+          "metric": "knee_mean",
+          "op": ">",
+          "thr": 145,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 14,
+        "driver": "elbow_mean",
+        "trough": 16.29,
+        "peak": 175.94,
+        "amplitude": {
+          "median": 144.57,
+          "p10": 86.89,
+          "p90": 166.43,
+          "n": 14
+        },
+        "half_cycle_s": 0.9,
+        "series": {
+          "arm_elev_mean": {
+            "median": 64.92,
+            "p10": 4.3,
+            "p90": 89.83,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 165.17,
+            "p10": 11.58,
+            "p90": 176.15,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 80.17,
+            "p10": 27.49,
+            "p90": 176.64,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 130.51,
+            "p10": 25.71,
+            "p90": 176.45,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 94.22,
+            "p10": 10.71,
+            "p90": 99.3,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 165.61,
+            "p10": 48.4,
+            "p90": 178.21,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 10.68,
+            "p10": 1.81,
+            "p90": 18.56,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -2.42,
+            "p10": -43.33,
+            "p90": 46.34,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": -2.86,
+            "p10": -26.82,
+            "p90": 22.78,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 91.02,
+            "p10": 2.3,
+            "p90": 618.72,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 74.87,
+            "p10": 12.77,
+            "p90": 81.21,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 84.99,
+            "p10": 13.3,
+            "p90": 88.78,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/floor_press.webp",
+        "video": "/demos/videos/floor_press.mp4",
+        "highlight_muscles": [
+          "胸大肌",
+          "肱三头肌"
+        ],
+        "videoMute": "/demos/videos/floor_press_mute.mp4"
+      },
+      "cue_text": "仰卧屈膝双脚踩实，核心收紧、下背贴地。手肘微内收约四十五度，呼气发力将哑铃垂直推起至胸正上方，吸气缓慢下放至大臂轻触地面。",
+      "cue_audio": "/audio/cue_floor_press.mp3"
+    },
+    "deadlift_pull": {
+      "id": "deadlift_pull",
+      "cn": "硬拉 + 直立提拉",
+      "form": "屈髋直背硬拉起立，顺势提肘至齐肩即止（哑铃到下胸）",
+      "view": "侧面或 45° 前侧，可见背线与肩线",
+      "driver": "elbow_mean",
+      "priority": [
+        "R2",
+        "R1",
+        "R3"
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "name": "硬拉弓背",
+          "metric": "neck_back",
+          "op": "<",
+          "thr": 150.0,
+          "unit": "°",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Back rounds on the deadlift"
+        },
+        {
+          "id": "R2",
+          "name": "提拉过高至下巴（肩峰撞击）",
+          "metric": "wrist_above_shoulder",
+          "op": ">",
+          "thr": 0.0,
+          "unit": "cm",
+          "sev": "高",
+          "phase": "any",
+          "name_en": "Pulling too high to the chin (impingement)"
+        },
+        {
+          "id": "R3",
+          "name": "手腕高过手肘（变成弯举）",
+          "metric": "wrist_above_elbow",
+          "op": ">",
+          "thr": 0.0,
+          "unit": "cm",
+          "sev": "中",
+          "phase": "any",
+          "name_en": "Wrist above elbow (turns into a curl)"
+        }
+      ],
+      "cues": {
+        "R1": {
+          "text": "收紧核心，背部保持平直",
+          "chars": 11,
+          "audio": "/audio/a4d4cbaa66.mp3"
+        },
+        "R2": {
+          "text": "拉到齐肩就行，手肘领着走",
+          "chars": 12,
+          "audio": "/audio/dce6052878.mp3"
+        },
+        "R3": {
+          "text": "拉到齐肩就行，手肘领着走",
+          "chars": 12,
+          "audio": "/audio/dce6052878.mp3"
+        }
+      },
+      "phases": [
+        {
+          "name": "硬拉起立",
+          "metric": "hip_angle",
+          "op": ">",
+          "thr": 165.0,
+          "unit": "°"
+        },
+        {
+          "name": "提拉到顶",
+          "metric": "elbow_mean",
+          "op": "<",
+          "thr": 70.0,
+          "unit": "°"
+        }
+      ],
+      "settle": "return",
+      "rule_phase": {},
+      "tempo": {
+        "ecc_min_s": 2.0,
+        "rep_min_s": 3.0,
+        "target_s": "3.0–4.0",
+        "label": "复合动作",
+        "tier": "compound"
+      },
+      "escalate": {
+        "R1": "back"
+      },
+      "setup_cue": "setup::deadlift_pull",
+      "setup_checks": [
+        {
+          "metric": "ankle_y",
+          "op": "<",
+          "thr": 1.15,
+          "fix": "frame"
+        },
+        {
+          "metric": "hip_x",
+          "op": "in",
+          "thr": [
+            0.3,
+            0.7
+          ],
+          "fix": "center"
+        },
+        {
+          "metric": "hip_angle",
+          "op": "<",
+          "thr": 150,
+          "fix": "upright"
+        },
+        {
+          "metric": "neck_back",
+          "op": ">",
+          "thr": 150,
+          "fix": "upright"
+        }
+      ],
+      "baseline": {
+        "reps_total": 8,
+        "driver": "elbow_mean",
+        "trough": 43.25,
+        "peak": 178.24,
+        "amplitude": {
+          "median": 135.07,
+          "p10": 124.05,
+          "p90": 148.45,
+          "n": 8
+        },
+        "half_cycle_s": 1.45,
+        "series": {
+          "arm_elev_mean": {
+            "median": 23.45,
+            "p10": 7.47,
+            "p90": 94.21,
+            "videos": 1
+          },
+          "elbow_mean": {
+            "median": 176.05,
+            "p10": 79.58,
+            "p90": 177.88,
+            "videos": 1
+          },
+          "knee_mean": {
+            "median": 177.36,
+            "p10": 166.03,
+            "p90": 179.1,
+            "videos": 1
+          },
+          "hip_angle": {
+            "median": 174.42,
+            "p10": 93.97,
+            "p90": 177.6,
+            "videos": 1
+          },
+          "torso_lean": {
+            "median": 4.14,
+            "p10": 1.45,
+            "p90": 69.66,
+            "videos": 1
+          },
+          "neck_back": {
+            "median": 176.99,
+            "p10": 157.85,
+            "p90": 179.14,
+            "videos": 1
+          },
+          "shoulder_tilt": {
+            "median": 0.86,
+            "p10": 0.14,
+            "p90": 2.59,
+            "videos": 1
+          },
+          "wrist_above_shoulder": {
+            "median": -54.27,
+            "p10": -74.33,
+            "p90": -9.43,
+            "videos": 1
+          },
+          "wrist_above_elbow": {
+            "median": -25.24,
+            "p10": -35.61,
+            "p90": -6.85,
+            "videos": 1
+          },
+          "valgus_max": {
+            "median": 1.84,
+            "p10": 0.71,
+            "p90": 9.43,
+            "videos": 1
+          },
+          "shoulder_line": {
+            "median": 3.32,
+            "p10": 0.57,
+            "p90": 9.02,
+            "videos": 1
+          },
+          "hip_line": {
+            "median": 5.07,
+            "p10": 0.98,
+            "p90": 13.04,
+            "videos": 1
+          }
+        }
+      },
+      "demo": {
+        "image": "/demos/images/deadlift_pull.webp",
+        "video": "/demos/videos/deadlift_pull.mp4",
+        "highlight_muscles": [
+          "腘绳肌",
+          "臀大肌",
+          "背阔肌"
+        ],
+        "videoMute": "/demos/videos/deadlift_pull_mute.mp4"
+      },
+      "cue_text": "两只哑铃横向贴紧小腿前侧。微屈膝、吸气向后推髋俯身，背部全程打直感受大腿后侧拉伸；呼气收臀起身，顺势双肘高抬将哑铃提拉至胸前。",
+      "cue_audio": "/audio/cue_deadlift_pull.mp3"
+    }
+  },
+  "audio": {
+    "lines": {
+      "test": "膝盖往外顶，脚跟踩实地面",
+      "start": "开始",
+      "stop": "本组结束",
+      "ecc": "下放慢一点，控制住",
+      "tempo1": "不赶时间，下放再慢一点",
+      "tempo2": "控制住离心节奏，别靠惯性",
+      "tempo3": "慢一点，感受目标肌肉发力",
+      "node_mid": "过半了，呼吸稳住，下放别抢",
+      "node3": "还有三个，节奏别乱，控制住",
+      "node2": "倒数第二个，把幅度做满",
+      "node_done": "目标次数到位，稳住收杆"
+    },
+    "voice": "IndexTTS-V07-科技感男生",
+    "urls": {
+      "test": "/audio/a2e9bd50c3.mp3",
+      "start": "/audio/79cc871ca9.mp3",
+      "stop": "/audio/8323f0a879.mp3",
+      "ecc": "/audio/c67574ca22.mp3",
+      "tempo1": "/audio/4e80ec0843.mp3",
+      "tempo2": "/audio/20b390b9c8.mp3",
+      "tempo3": "/audio/3db50a0fbb.mp3",
+      "node_mid": "/audio/f8be142bfa.mp3",
+      "node3": "/audio/9ee7b39497.mp3",
+      "node2": "/audio/00fa0d7663.mp3",
+      "node_done": "/audio/834fc13d48.mp3"
+    },
+    "pools": {
+      "setup_ok": [
+        "/audio/041fa87a6d.mp3"
+      ],
+      "goal::fat": [
+        "/audio/c28141ae4b.mp3"
+      ],
+      "goal::muscle": [
+        "/audio/3700d59034.mp3"
+      ],
+      "setup::lateral_raise": [
+        "/audio/62fc2965ce.mp3"
+      ],
+      "setup::russian_twist": [
+        "/audio/4eb90a2c80.mp3"
+      ],
+      "setup::bent_over_row": [
+        "/audio/068aac3d15.mp3"
+      ],
+      "setup::high_knee_press": [
+        "/audio/391fc46f0a.mp3"
+      ],
+      "setup::reverse_lunge_raise": [
+        "/audio/34cf69232c.mp3"
+      ],
+      "setup::curtsy_lunge": [
+        "/audio/6db324ce83.mp3"
+      ],
+      "setup::curl_press": [
+        "/audio/130aff0320.mp3"
+      ],
+      "setup::dumbbell_squat": [
+        "/audio/244dc36cc3.mp3"
+      ],
+      "setup::floor_press": [
+        "/audio/93e85285cf.mp3"
+      ],
+      "setup::deadlift_pull": [
+        "/audio/5f16af9b2a.mp3"
+      ],
+      "setup::generic": [
+        "/audio/a0148e0300.mp3"
+      ],
+      "setup_fix::frame": [
+        "/audio/648f675d90.mp3"
+      ],
+      "setup_fix::center": [
+        "/audio/8208f3a96b.mp3"
+      ],
+      "setup_fix::stance_narrow": [
+        "/audio/c0048033c4.mp3"
+      ],
+      "setup_fix::stance_wide": [
+        "/audio/a4763a243e.mp3"
+      ],
+      "setup_fix::upright": [
+        "/audio/443437cefb.mp3"
+      ],
+      "setup_fix::arms": [
+        "/audio/47dd1ef596.mp3"
+      ],
+      "gen::bounce": [
+        "/audio/d9eed20bf3.mp3",
+        "/audio/51e5243cf3.mp3",
+        "/audio/275420b081.mp3",
+        "/audio/aa022b387b.mp3",
+        "/audio/74530cb47d.mp3"
+      ],
+      "gen::swing": [
+        "/audio/01883682f9.mp3",
+        "/audio/ae268e9058.mp3",
+        "/audio/1149d148f7.mp3",
+        "/audio/c6c43d1305.mp3",
+        "/audio/0ec1c3d962.mp3"
+      ],
+      "gen::shrug": [
+        "/audio/c05edcc1ae.mp3",
+        "/audio/569115f577.mp3",
+        "/audio/7c18f8a4c0.mp3",
+        "/audio/0f9b98e58a.mp3",
+        "/audio/860bd5776a.mp3"
+      ],
+      "gen::halflift": [
+        "/audio/023165a9cd.mp3",
+        "/audio/169eba02ca.mp3",
+        "/audio/1defd9d84a.mp3",
+        "/audio/01c8564ea9.mp3",
+        "/audio/d59934d322.mp3"
+      ],
+      "gen::asym": [
+        "/audio/ac93b87f06.mp3",
+        "/audio/4ff2b0d1fb.mp3",
+        "/audio/6d49449155.mp3",
+        "/audio/0d646f6e58.mp3",
+        "/audio/97609d24ad.mp3"
+      ],
+      "gen::neck": [
+        "/audio/1d4cb31566.mp3",
+        "/audio/fb628fe070.mp3",
+        "/audio/c3dc841de5.mp3",
+        "/audio/fd9aa3931d.mp3",
+        "/audio/7d031100a2.mp3"
+      ],
+      "esc::knee": [
+        "/audio/adaf0479e4.mp3"
+      ],
+      "esc::lean": [
+        "/audio/c4e2bf7ede.mp3"
+      ],
+      "esc::tilt": [
+        "/audio/2318c0571d.mp3"
+      ],
+      "esc::back": [
+        "/audio/5014cbbe96.mp3"
+      ],
+      "esc::bounce": [
+        "/audio/2da8642888.mp3"
+      ],
+      "esc::swing": [
+        "/audio/bef04a5a81.mp3"
+      ],
+      "esc::shrug": [
+        "/audio/22b8920023.mp3"
+      ],
+      "esc::halflift": [
+        "/audio/affb19cb3b.mp3"
+      ],
+      "esc::asym": [
+        "/audio/b06d340a71.mp3"
+      ],
+      "esc::heel": [
+        "/audio/aff557e855.mp3"
+      ],
+      "confirm": [
+        "/audio/806cbb8450.mp3",
+        "/audio/211e71be56.mp3",
+        "/audio/0b5a223ca1.mp3",
+        "/audio/b0dd0b1c80.mp3",
+        "/audio/a6d903ee77.mp3",
+        "/audio/7866301f48.mp3",
+        "/audio/ccefab5714.mp3",
+        "/audio/73b7cd1e64.mp3"
+      ],
+      "ex::dumbbell_squat": [
+        "/audio/4e09790e53.mp3",
+        "/audio/9adb4aac5d.mp3",
+        "/audio/6042225754.mp3",
+        "/audio/1e60c0a9a6.mp3",
+        "/audio/483d25df59.mp3"
+      ],
+      "ex::floor_press": [
+        "/audio/f1bbb46002.mp3",
+        "/audio/7a1f961cd0.mp3",
+        "/audio/49a9641f28.mp3",
+        "/audio/84f1659e22.mp3",
+        "/audio/c6de208f8a.mp3"
+      ],
+      "ex::bent_over_row": [
+        "/audio/fd49f3a4ff.mp3",
+        "/audio/e045d1f302.mp3",
+        "/audio/8236632550.mp3",
+        "/audio/fdeb6b825b.mp3",
+        "/audio/6935ded567.mp3"
+      ],
+      "ex::curl_press": [
+        "/audio/d85a8b4fa7.mp3",
+        "/audio/cec3fe9a9a.mp3",
+        "/audio/a021d32a4b.mp3",
+        "/audio/4e519002d4.mp3",
+        "/audio/68a40c133d.mp3"
+      ],
+      "ex::lateral_raise": [
+        "/audio/84e36ea335.mp3",
+        "/audio/a8301127df.mp3",
+        "/audio/47900a91a0.mp3",
+        "/audio/c67574ca22.mp3",
+        "/audio/baf8101ec2.mp3"
+      ],
+      "ex::russian_twist": [
+        "/audio/bd64a68449.mp3",
+        "/audio/16440c98c1.mp3",
+        "/audio/d01dabe4b6.mp3",
+        "/audio/a500b8665f.mp3",
+        "/audio/d406e5fcb2.mp3"
+      ],
+      "ex::deadlift_pull": [
+        "/audio/3c9e35b185.mp3",
+        "/audio/1e3633795e.mp3",
+        "/audio/8630f2ec00.mp3",
+        "/audio/a9a99caad4.mp3",
+        "/audio/9dff1c40dd.mp3"
+      ],
+      "ex::high_knee_press": [
+        "/audio/c4b2c6ec8d.mp3",
+        "/audio/3f15969098.mp3",
+        "/audio/65a2b9c2f2.mp3",
+        "/audio/ac00625399.mp3",
+        "/audio/e530c6028e.mp3"
+      ],
+      "ex::reverse_lunge_raise": [
+        "/audio/10b276a3ee.mp3",
+        "/audio/47439f9e72.mp3",
+        "/audio/25215e216c.mp3",
+        "/audio/02039fb03b.mp3",
+        "/audio/69f74b3694.mp3"
+      ],
+      "ex::curtsy_lunge": [
+        "/audio/e6acd1e00e.mp3",
+        "/audio/438f1926ff.mp3",
+        "/audio/e328dc723b.mp3",
+        "/audio/75dcf4c0f7.mp3",
+        "/audio/226c03b08c.mp3"
+      ],
+      "ex::generic_compound": [
+        "/audio/c5870d1367.mp3",
+        "/audio/b82186ba4a.mp3",
+        "/audio/466ddb8c92.mp3",
+        "/audio/b162d7f148.mp3",
+        "/audio/43ca6fcc64.mp3"
+      ],
+      "tempo": [
+        "/audio/4e80ec0843.mp3",
+        "/audio/20b390b9c8.mp3",
+        "/audio/3db50a0fbb.mp3",
+        "/audio/508a5b59b9.mp3",
+        "/audio/58b71129b2.mp3",
+        "/audio/7b517420f3.mp3"
+      ],
+      "node_mid": [
+        "/audio/f8be142bfa.mp3"
+      ],
+      "node3": [
+        "/audio/9ee7b39497.mp3"
+      ],
+      "node2": [
+        "/audio/00fa0d7663.mp3"
+      ],
+      "node_done": [
+        "/audio/834fc13d48.mp3"
+      ],
+      "rev::rhythm_good": [
+        "/audio/02b24bb8fd.mp3",
+        "/audio/b9ed40803a.mp3",
+        "/audio/29c89500f5.mp3"
+      ],
+      "rev::rhythm_fast": [
+        "/audio/42b307fdee.mp3",
+        "/audio/5fec44fbea.mp3",
+        "/audio/dae648c811.mp3"
+      ],
+      "rev::rhythm_slow": [
+        "/audio/5e29a526ce.mp3",
+        "/audio/3f7878ce9a.mp3",
+        "/audio/20f3d74feb.mp3"
+      ],
+      "rev::issue_knee": [
+        "/audio/db8b8e255c.mp3",
+        "/audio/998e11e02f.mp3",
+        "/audio/ca7525aabe.mp3"
+      ],
+      "rev::issue_lean": [
+        "/audio/f8d59b3d3c.mp3",
+        "/audio/7c17ed2536.mp3",
+        "/audio/a78a8fdd86.mp3"
+      ],
+      "rev::issue_back": [
+        "/audio/61313d0a64.mp3",
+        "/audio/317022ec29.mp3",
+        "/audio/1264222be9.mp3"
+      ],
+      "rev::issue_bounce": [
+        "/audio/01d7471db2.mp3",
+        "/audio/22c017d846.mp3",
+        "/audio/dfa7a7da7d.mp3"
+      ],
+      "rev::issue_swing": [
+        "/audio/3c63e8c1d0.mp3",
+        "/audio/49539f70de.mp3",
+        "/audio/23cbf65c06.mp3"
+      ],
+      "rev::issue_depth": [
+        "/audio/0c140d9b8f.mp3",
+        "/audio/bee6c8ae99.mp3",
+        "/audio/a44ced9bc0.mp3"
+      ],
+      "rev::advice_tempo": [
+        "/audio/497b8d7b11.mp3",
+        "/audio/5797adf044.mp3",
+        "/audio/aba9fa7f13.mp3"
+      ],
+      "rev::advice_depth": [
+        "/audio/4736ae1c00.mp3",
+        "/audio/9fdabb8e0c.mp3",
+        "/audio/02caef80fb.mp3"
+      ],
+      "rev::advice_brace": [
+        "/audio/e1232df6aa.mp3",
+        "/audio/9ada7b9293.mp3",
+        "/audio/15daa9f048.mp3"
+      ],
+      "rev::advice_rest": [
+        "/audio/506331f56d.mp3",
+        "/audio/8d36511725.mp3",
+        "/audio/189095ea2f.mp3"
+      ],
+      "rev::encourage_steady": [
+        "/audio/35e8da5a34.mp3",
+        "/audio/fa036fdecd.mp3",
+        "/audio/38f4761a04.mp3"
+      ]
+    },
+    "pool_texts": {
+      "setup_ok": [
+        "起势到位，开始"
+      ],
+      "goal::fat": [
+        "今天减脂模式，哑铃选轻一点，组数拉满，节奏保持连贯"
+      ],
+      "goal::muscle": [
+        "今天增肌模式，哑铃选重一点，下放控制三到四秒"
+      ],
+      "setup::lateral_raise": [
+        "双脚与髋同宽站稳，手肘微屈，哑铃放在体侧大腿前"
+      ],
+      "setup::russian_twist": [
+        "坐稳屈膝，脚轻点地，上身微后倾，胸口朝前"
+      ],
+      "setup::bent_over_row": [
+        "屈髋约四十五度，背挺直，哑铃垂在小腿前"
+      ],
+      "setup::high_knee_press": [
+        "站直收腹，哑铃抬到肩侧，重心落在两脚之间"
+      ],
+      "setup::reverse_lunge_raise": [
+        "双脚与髋同宽，哑铃垂于体侧，先站稳再后撤"
+      ],
+      "setup::curtsy_lunge": [
+        "双脚并拢站直，胸口朝正前方，哑铃垂在体侧"
+      ],
+      "setup::curl_press": [
+        "双脚与髋同宽，大臂贴住身体，哑铃放在体侧"
+      ],
+      "setup::dumbbell_squat": [
+        "双脚略宽于髋，脚尖朝前略外八，哑铃抬到肩侧"
+      ],
+      "setup::floor_press": [
+        "躺平屈膝，沉肩收胛，哑铃举到胸口正上方"
+      ],
+      "setup::deadlift_pull": [
+        "哑铃贴住大腿，屈髋沉肩，背拉直再起"
+      ],
+      "setup::overhead_press": [
+        "双脚与髋同宽，哑铃在肩侧，肘尖朝前下方"
+      ],
+      "setup::generic": [
+        "站到画面中央，全身入镜，双脚站稳再开始"
+      ],
+      "setup_fix::frame": [
+        "退后一点，头和脚都要进画面"
+      ],
+      "setup_fix::center": [
+        "站到画面中间来"
+      ],
+      "setup_fix::stance_narrow": [
+        "双脚再打开一点，与肩同宽"
+      ],
+      "setup_fix::stance_wide": [
+        "脚不用那么开，收窄一些"
+      ],
+      "setup_fix::upright": [
+        "先站直，别一开始就弯腰"
+      ],
+      "setup_fix::arms": [
+        "器械先放回起始位置"
+      ],
+      "gen::bounce": [
+        "别弹，底部停一下",
+        "落到底稳住再起",
+        "不要借弹力起来",
+        "底部压住，别反弹",
+        "落稳一秒再推起来"
+      ],
+      "gen::swing": [
+        "别甩腰，用目标肌肉发力",
+        "身体别晃，稳住发力",
+        "不要靠惯性甩起来",
+        "腰锁住，只动手臂",
+        "慢起，别借身体的力"
+      ],
+      "gen::shrug": [
+        "肩膀放下来，别耸",
+        "压住肩，脖子放松",
+        "肩膀往下沉住",
+        "别用斜方肌顶，肩沉下去",
+        "肩胛稳住，别往耳朵缩"
+      ],
+      "gen::halflift": [
+        "幅度做满，别偷半步",
+        "再深一点，做到位",
+        "下放到底再起",
+        "别提前折返，做完整",
+        "这一下不够，再走满"
+      ],
+      "gen::asym": [
+        "两边一起走，别一侧抢先",
+        "左右同步，别歪",
+        "双手同高，一起发力",
+        "另一侧跟上，别慢半拍",
+        "两侧均衡，别单边顶"
+      ],
+      "gen::neck": [
+        "下巴微收，视线看前方",
+        "头别低，脖子放平",
+        "眼睛看前方一个点",
+        "脖子别前伸",
+        "收下巴，保持中立"
+      ],
+      "esc::knee": [
+        "膝盖又内扣了，这次必须顶出去"
+      ],
+      "esc::lean": [
+        "又前倾了，胸口抬起来稳住"
+      ],
+      "esc::tilt": [
+        "又在往一边歪，两边端平"
+      ],
+      "esc::back": [
+        "背又塌了，收紧核心"
+      ],
+      "esc::bounce": [
+        "还是弹，底部停住再起"
+      ],
+      "esc::swing": [
+        "又甩腰了，慢下来"
+      ],
+      "esc::shrug": [
+        "肩又耸了，沉住"
+      ],
+      "esc::halflift": [
+        "幅度还是不够，做满"
+      ],
+      "esc::asym": [
+        "两边还是不同步，慢一点对齐"
+      ],
+      "esc::heel": [
+        "脚跟又起来了，踩实"
+      ],
+      "confirm": [
+        "对，这下稳了",
+        "节奏对了",
+        "这下幅度够了",
+        "保持这个节奏",
+        "好，就这样做",
+        "稳住了，继续",
+        "这一下很干净",
+        "对，感觉对了"
+      ],
+      "ex::dumbbell_squat": [
+        "脚跟踩实，别抬起来",
+        "起身先别撅屁股",
+        "上身别前倾",
+        "身体别往一边歪",
+        "下蹲再慢一点"
+      ],
+      "ex::floor_press": [
+        "手肘别外展太多，收到四十五度",
+        "下放落点别太高，到胸口",
+        "触胸停一下再推",
+        "手腕别后折，立直",
+        "两边手肘同步下放"
+      ],
+      "ex::bent_over_row": [
+        "背别越拉越直，保持俯身",
+        "手肘别外展，贴着身体拉",
+        "拉向髋部，不是拉向胸口",
+        "下放别甩，控制住",
+        "肩胛先收紧再拉"
+      ],
+      "ex::curl_press": [
+        "大臂别前后摆",
+        "下放到底再弯",
+        "推举别塌腰",
+        "手腕顺着小臂，别卷",
+        "两段分开做，别连甩"
+      ],
+      "ex::lateral_raise": [
+        "举到肩平就停",
+        "手肘别低于手腕",
+        "别耸肩，肩沉住",
+        "下放慢一点，控制住",
+        "小指略高，别倒水"
+      ],
+      "ex::overhead_press": [
+        "别塌腰反弓",
+        "下放要够深，到耳侧",
+        "手肘别往外张",
+        "推直，手臂到顶",
+        "核心收紧，肋骨下压"
+      ],
+      "ex::russian_twist": [
+        "用胸口转，别只甩手臂",
+        "膝盖别左右晃",
+        "背别塌，挺住",
+        "脚别离地太多",
+        "转到位，别只做小幅度"
+      ],
+      "ex::deadlift_pull": [
+        "先屈髋，别先撅屁股",
+        "哑铃贴着腿走",
+        "手腕别高于手肘",
+        "拉到位就停，别过顶",
+        "下放沿原路，别砸"
+      ],
+      "ex::high_knee_press": [
+        "骨盆别歪，稳住",
+        "推举别后仰",
+        "抬腿别抢，稳住重心",
+        "两边肩膀一样高",
+        "落地轻一点"
+      ],
+      "ex::reverse_lunge_raise": [
+        "双脚别踩成一条线",
+        "前膝对准脚尖",
+        "上身立直，别前扑",
+        "后膝垂直下沉",
+        "起身别借甩"
+      ],
+      "ex::curtsy_lunge": [
+        "胸口朝前，别跟着转",
+        "前膝别内扣",
+        "后撤别太大步",
+        "重心落前脚跟",
+        "起身站稳再下一次"
+      ],
+      "ex::generic_compound": [
+        "上下两段分开做，别连成惯性",
+        "下段做完停一下再上段",
+        "别用甩动把两段连起来",
+        "每段都要有控制",
+        "慢一点，两段各自到位"
+      ],
+      "tempo": [
+        "不赶时间，下放再慢一点",
+        "控制住离心节奏，别靠惯性",
+        "慢一点，感受目标肌肉发力",
+        "下放数到三，再起来",
+        "别急着起，让肌肉受力",
+        "慢放，别让重量带着你走"
+      ],
+      "node_mid": [
+        "过半了，呼吸稳住，下放别抢"
+      ],
+      "node3": [
+        "还有三个，节奏别乱，控制住"
+      ],
+      "node2": [
+        "倒数第二个，把幅度做满"
+      ],
+      "node_done": [
+        "目标次数到位，稳住收杆"
+      ],
+      "rev::rhythm_good": [
+        "整组节奏稳",
+        "节奏控制得不错",
+        "全程没有抢速度"
+      ],
+      "rev::rhythm_fast": [
+        "整组下放偏快",
+        "节奏一路在抢",
+        "下放几乎没控制"
+      ],
+      "rev::rhythm_slow": [
+        "整体偏慢，中间有停顿",
+        "节奏被打断过",
+        "后半段有点拖"
+      ],
+      "rev::issue_knee": [
+        "膝盖有内扣",
+        "膝内扣明显",
+        "膝盖往外顶不够"
+      ],
+      "rev::issue_lean": [
+        "上身前倾过多",
+        "胸口没抬起来",
+        "躯干一直往前压"
+      ],
+      "rev::issue_back": [
+        "背有塌",
+        "腰椎没稳住",
+        "起身时背先塌了"
+      ],
+      "rev::issue_bounce": [
+        "底部有弹震",
+        "最低点在借力弹起",
+        "底部没停住"
+      ],
+      "rev::issue_swing": [
+        "有甩腰借力",
+        "用身体甩起来的",
+        "惯性参与太多"
+      ],
+      "rev::issue_depth": [
+        "幅度不够",
+        "没下到底",
+        "半程偏多"
+      ],
+      "rev::advice_tempo": [
+        "下一组下放数两秒",
+        "把下放放慢到三秒",
+        "先降重量再谈速度"
+      ],
+      "rev::advice_depth": [
+        "下一组蹲到大腿平行",
+        "把幅度做满",
+        "到底再起"
+      ],
+      "rev::advice_brace": [
+        "先收腹再发力",
+        "肋骨下压锁住核心",
+        "起身前先绷紧"
+      ],
+      "rev::advice_rest": [
+        "组间多休息半分钟",
+        "下一组先降一点重量",
+        "先恢复再继续"
+      ],
+      "rev::encourage_steady": [
+        "保持这个状态",
+        "照这个节奏继续",
+        "稳住就行"
+      ]
+    },
+    "generated_at": "2026-12-06 01:26:53",
+    "count": 209,
+    "texts_en": {
+      "041fa87a6d.mp3": "Set up looks good. Let's go.",
+      "c28141ae4b.mp3": "Cut mode today. Lighter dumbbells, more sets, keep the rhythm continuous.",
+      "3700d59034.mp3": "Build mode today. Heavier dumbbells, control the lowering for three to four seconds.",
+      "62fc2965ce.mp3": "Feet hip width, elbows slightly bent, dumbbells in front of your thighs.",
+      "4eb90a2c80.mp3": "Sit tall, knees bent, feet lightly touching the floor, torso leaning back, chest forward.",
+      "068aac3d15.mp3": "Hinge about forty-five degrees, back straight, dumbbells hanging by your shins.",
+      "391fc46f0a.mp3": "Stand tall, brace your abs, dumbbells up at shoulder height, weight even on both feet.",
+      "34cf69232c.mp3": "Feet hip width, dumbbells at your sides. Find your balance first, then step back.",
+      "6db324ce83.mp3": "Feet together, stand tall, chest facing forward, dumbbells at your sides.",
+      "130aff0320.mp3": "Feet hip width, upper arms pinned to your body, dumbbells at your sides.",
+      "244dc36cc3.mp3": "Feet slightly wider than your hips, toes slightly turned out, dumbbells up at shoulder height.",
+      "93e85285cf.mp3": "Lie back, knees bent, shoulders down and shoulder blades set, dumbbells above your chest.",
+      "5f16af9b2a.mp3": "Dumbbells against your thighs, hinge and drop your shoulders, back straight before you lift.",
+      "a0148e0300.mp3": "Stand in the middle of the frame, full body in view, feet planted before you start.",
+      "648f675d90.mp3": "Step back a little. I need your head and feet both in frame.",
+      "8208f3a96b.mp3": "Move to the centre of the frame.",
+      "c0048033c4.mp3": "Widen your stance a bit, to shoulder width.",
+      "a4763a243e.mp3": "Stance is too wide, bring your feet in.",
+      "443437cefb.mp3": "Stand up straight first, don't start hunched over.",
+      "47dd1ef596.mp3": "Put the weights back to the start position.",
+      "d9eed20bf3.mp3": "No bouncing. Pause at the bottom.",
+      "51e5243cf3.mp3": "Settle at the bottom before you drive up.",
+      "275420b081.mp3": "Don't bounce out of the bottom.",
+      "aa022b387b.mp3": "Hold the bottom, no rebound.",
+      "74530cb47d.mp3": "Touch, hold one second, then press.",
+      "01883682f9.mp3": "Stop throwing your lower back around, let the target muscle do the work.",
+      "ae268e9058.mp3": "Keep your body still and stay tight.",
+      "1149d148f7.mp3": "Don't swing up on momentum.",
+      "c6c43d1305.mp3": "Lock your lower back, move only your arms.",
+      "0ec1c3d962.mp3": "Slow lift. Don't use your body to help.",
+      "c05edcc1ae.mp3": "Drop your shoulders. Stop shrugging.",
+      "569115f577.mp3": "Shoulders down, neck relaxed.",
+      "7c18f8a4c0.mp3": "Sink your shoulders down and hold them there.",
+      "0f9b98e58a.mp3": "Don't push with your traps, keep the shoulders down.",
+      "860bd5776a.mp3": "Shoulder blades steady, don't pull them toward your ears.",
+      "023165a9cd.mp3": "Full range. Don't cut it short.",
+      "169eba02ca.mp3": "A little deeper, get all the way there.",
+      "1defd9d84a.mp3": "All the way down before you come up.",
+      "01c8564ea9.mp3": "Finish the rep, don't turn around early.",
+      "d59934d322.mp3": "That one wasn't full. Go all the way.",
+      "ac93b87f06.mp3": "Both sides together, don't let one lead.",
+      "4ff2b0d1fb.mp3": "Left and right in sync, don't lean.",
+      "6d49449155.mp3": "Both hands level, push together.",
+      "0d646f6e58.mp3": "Other side keep up, don't lag behind.",
+      "97609d24ad.mp3": "Stay even on both sides.",
+      "1d4cb31566.mp3": "Chin slightly tucked, eyes forward.",
+      "fb628fe070.mp3": "Don't drop your head, keep your neck level.",
+      "c3dc841de5.mp3": "Pick a point in front and hold your eyes on it.",
+      "fd9aa3931d.mp3": "Don't poke your neck forward.",
+      "7d031100a2.mp3": "Tuck your chin, keep it neutral.",
+      "adaf0479e4.mp3": "Knee caved in again. This time push it out.",
+      "c4e2bf7ede.mp3": "Leaning again. Lift your chest and hold it.",
+      "2318c0571d.mp3": "Tilting to one side again, keep both sides level.",
+      "5014cbbe96.mp3": "Back rounded again. Brace your core.",
+      "2da8642888.mp3": "Still bouncing. Hold the bottom, then rise.",
+      "bef04a5a81.mp3": "Swinging your back again. Slow it down.",
+      "22b8920023.mp3": "Shrugging again. Keep them down.",
+      "affb19cb3b.mp3": "Still not full range. Take it all the way.",
+      "b06d340a71.mp3": "Still out of sync. Slow down and line them up.",
+      "aff557e855.mp3": "Heel coming up again. Keep it planted.",
+      "806cbb8450.mp3": "Yes. That's solid.",
+      "211e71be56.mp3": "Rhythm is right.",
+      "0b5a223ca1.mp3": "That's full range now.",
+      "b0dd0b1c80.mp3": "Keep this rhythm.",
+      "a6d903ee77.mp3": "Good. Just like that.",
+      "7866301f48.mp3": "Held it. Keep going.",
+      "ccefab5714.mp3": "That rep was clean.",
+      "73b7cd1e64.mp3": "Yes, that felt right.",
+      "4e09790e53.mp3": "Keep your heels down, don't lift them.",
+      "9adb4aac5d.mp3": "Don't lead with your hips on the way up.",
+      "6042225754.mp3": "Don't lean your torso forward.",
+      "1e60c0a9a6.mp3": "Don't lean off to one side.",
+      "483d25df59.mp3": "Lower slower.",
+      "f1bbb46002.mp3": "Elbows aren't flaring out too much, tuck them to forty-five degrees.",
+      "7a1f961cd0.mp3": "Don't stop so high, come down to chest level.",
+      "49a9641f28.mp3": "Touch your chest, pause, then press.",
+      "84f1659e22.mp3": "Don't let your wrists bend back, keep them straight.",
+      "c6de208f8a.mp3": "Both elbows lower together.",
+      "fd49f3a4ff.mp3": "Don't straighten up as you pull, stay hinged over.",
+      "e045d1f302.mp3": "Elbows in, pull along your body.",
+      "8236632550.mp3": "Pull toward your hips, not your chest.",
+      "fdeb6b825b.mp3": "Lower it under control, don't drop it.",
+      "6935ded567.mp3": "Set your shoulder blades first, then pull.",
+      "d85a8b4fa7.mp3": "Upper arms shouldn't swing forward and back.",
+      "cec3fe9a9a.mp3": "All the way down before you curl.",
+      "a021d32a4b.mp3": "Don't arch your back on the press.",
+      "4e519002d4.mp3": "Wrists in line with your forearms, don't curl them.",
+      "68a40c133d.mp3": "Two separate movements, don't blend them.",
+      "84e36ea335.mp3": "Stop at shoulder height.",
+      "a8301127df.mp3": "Elbows shouldn't drop below your wrists.",
+      "47900a91a0.mp3": "Don't shrug, keep the shoulders down.",
+      "c67574ca22.mp3": "Lower slowly and stay in control.",
+      "baf8101ec2.mp3": "Pinky slightly higher, don't tip it like pouring water.",
+      "bd64a68449.mp3": "Rotate with your chest, don't just swing your arms.",
+      "16440c98c1.mp3": "Don't let your knees wobble.",
+      "d01dabe4b6.mp3": "Don't round your back, hold it.",
+      "a500b8665f.mp3": "Don't lift your feet so high off the floor.",
+      "d406e5fcb2.mp3": "Rotate fully, don't just do a small swing.",
+      "3c9e35b185.mp3": "Hinge first, don't push your hips back first.",
+      "1e3633795e.mp3": "Keep the dumbbells close to your legs.",
+      "8630f2ec00.mp3": "Wrists shouldn't go above your elbows.",
+      "a9a99caad4.mp3": "Stop when you get there, don't go past.",
+      "9dff1c40dd.mp3": "Lower the same path back, don't drop it.",
+      "c4b2c6ec8d.mp3": "Keep your pelvis level, don't let it tilt.",
+      "3f15969098.mp3": "Don't lean back on the press.",
+      "65a2b9c2f2.mp3": "Don't rush the knee, keep your balance.",
+      "ac00625399.mp3": "Both shoulders the same height.",
+      "e530c6028e.mp3": "Land softly.",
+      "10b276a3ee.mp3": "Don't put your feet in one line.",
+      "47439f9e72.mp3": "Front knee tracking over your toes.",
+      "25215e216c.mp3": "Stand tall, don't pitch forward.",
+      "02039fb03b.mp3": "Back knee straight down.",
+      "69f74b3694.mp3": "Don't swing to get up.",
+      "e6acd1e00e.mp3": "Chest forward, don't rotate with it.",
+      "438f1926ff.mp3": "Front knee, don't let it cave in.",
+      "e328dc723b.mp3": "Don't step back so far.",
+      "75dcf4c0f7.mp3": "Weight into your front heel.",
+      "226c03b08c.mp3": "Stand up steady before the next rep.",
+      "c5870d1367.mp3": "Two separate parts, don't let it become one swing.",
+      "b82186ba4a.mp3": "Pause at the end of the first part before the second.",
+      "466ddb8c92.mp3": "Don't use the swing to link the two together.",
+      "b162d7f148.mp3": "Every part needs control.",
+      "43ca6fcc64.mp3": "Slower, both parts done properly.",
+      "4e80ec0843.mp3": "No rush. Lower it more slowly.",
+      "20b390b9c8.mp3": "Control the lowering, don't rely on momentum.",
+      "3db50a0fbb.mp3": "Slower. Feel the target muscle working.",
+      "508a5b59b9.mp3": "Count three on the way down, then rise.",
+      "58b71129b2.mp3": "Don't rush up, keep the muscle loaded.",
+      "7b517420f3.mp3": "Lower slowly, don't let the weight take you.",
+      "f8be142bfa.mp3": "Halfway. Steady your breathing, don't hurry the lower.",
+      "9ee7b39497.mp3": "Three to go. Hold the rhythm, stay in control.",
+      "00fa0d7663.mp3": "Second to last. Full range.",
+      "834fc13d48.mp3": "Target reached. Hold it and finish strong.",
+      "02b24bb8fd.mp3": "Steady rhythm the whole set.",
+      "b9ed40803a.mp3": "Nice tempo control.",
+      "29c89500f5.mp3": "You never rushed it.",
+      "42b307fdee.mp3": "Lowering was a bit fast the whole set.",
+      "5fec44fbea.mp3": "You were rushing the whole way.",
+      "dae648c811.mp3": "Almost no control on the way down.",
+      "5e29a526ce.mp3": "Too slow overall, with pauses in the middle.",
+      "3f7878ce9a.mp3": "The rhythm got broken.",
+      "20f3d74feb.mp3": "The second half dragged a bit.",
+      "db8b8e255c.mp3": "Knee caved inward.",
+      "998e11e02f.mp3": "Clear knee collapse.",
+      "ca7525aabe.mp3": "Not enough knee push-out.",
+      "f8d59b3d3c.mp3": "Torso leaned too far forward.",
+      "7c17ed2536.mp3": "Chest never came up.",
+      "a78a8fdd86.mp3": "You kept pressing your torso forward.",
+      "61313d0a64.mp3": "Back rounded.",
+      "317022ec29.mp3": "Lower back wasn't stable.",
+      "1264222be9.mp3": "Back rounded first on the way up.",
+      "01d7471db2.mp3": "Bounce at the bottom.",
+      "22c017d846.mp3": "Bouncing out of the lowest point.",
+      "dfa7a7da7d.mp3": "Didn't hold the bottom.",
+      "3c63e8c1d0.mp3": "You swung with your lower back.",
+      "49539f70de.mp3": "You used your body to throw it up.",
+      "23cbf65c06.mp3": "Too much momentum involved.",
+      "0c140d9b8f.mp3": "Not enough range.",
+      "bee6c8ae99.mp3": "Didn't go all the way down.",
+      "a44ced9bc0.mp3": "Mostly half reps.",
+      "497b8d7b11.mp3": "Next set, count two seconds on the way down.",
+      "5797adf044.mp3": "Slow the lowering to three seconds.",
+      "aba9fa7f13.mp3": "Drop the weight before you worry about speed.",
+      "4736ae1c00.mp3": "Next set, squat until your thighs are parallel.",
+      "9fdabb8e0c.mp3": "Take it through the full range.",
+      "02caef80fb.mp3": "All the way down, then up.",
+      "e1232df6aa.mp3": "Brace your core before you push.",
+      "9ada7b9293.mp3": "Ribs down, lock your core.",
+      "15daa9f048.mp3": "Tighten up before you rise.",
+      "506331f56d.mp3": "Rest an extra thirty seconds between sets.",
+      "8d36511725.mp3": "Drop the weight a little for the next set.",
+      "189095ea2f.mp3": "Recover first, then continue.",
+      "35e8da5a34.mp3": "Keep it exactly like this.",
+      "fa036fdecd.mp3": "Same rhythm, keep going.",
+      "38f4761a04.mp3": "Just hold it steady.",
+      "a2e9bd50c3.mp3": "Push your knees out, keep your heels planted.",
+      "79cc871ca9.mp3": "Go.",
+      "8323f0a879.mp3": "Set complete.",
+      "6da30c5b04.mp3": "Shoulder height is enough, don't lean back.",
+      "ece3a1cff5.mp3": "Lower it slowly, count two seconds.",
+      "cue_lateral_raise.mp3": "Slight elbow bend, shoulders down, no shrugging. Exhale and raise out to the sides to shoulder height, lower slowly, then raise forward to shoulder level. Keep your core tight and never use momentum.",
+      "7aa176c7ca.mp3": "Keep your back straight and turn with your chest.",
+      "bc5bcec05d.mp3": "Legs steady, don't let your knees sway.",
+      "cue_russian_twist.mp3": "Sit with your torso leaning back about forty-five degrees, back straight, feet just off the floor. Hold one dumbbell with both hands. Exhale and let your core turn your chest side to side. Don't just swing your arms.",
+      "a4d4cbaa66.mp3": "Brace your core, keep your back flat.",
+      "4d51ed6d09.mp3": "Don't sit up, only your arms move.",
+      "cue_bent_over_row.mp3": "Knees slightly bent, hinge forward about forty-five degrees, back straight, not rounded. Exhale and pull the dumbbells toward your waist with your upper arms tight to your body, squeezing your shoulder blades. Inhale and lower slowly.",
+      "4d37c84932.mp3": "Ribs down, don't arch. Hold the top.",
+      "a153f0a429.mp3": "Level your pelvis, don't let it tilt.",
+      "cue_high_knee_press.mp3": "Stand tall on one leg, drive the other knee above hip height. Grip the dumbbells with palms facing each other, vertical in front of you. Exhale and press overhead, keeping your core tight and your balance on one leg.",
+      "f98426ad5d.mp3": "Stand tall, front knee over your toes.",
+      "456334e71f.mp3": "Keep your torso steady, don't sway with it.",
+      "cue_reverse_lunge_raise.mp3": "Step back into a lunge, both knees around ninety degrees, torso upright, no leaning forward. As you lower, exhale and raise both arms to shoulder height, then lower them slowly. Keep your core stable and don't sway.",
+      "5dcd2e66ab.mp3": "Chest facing forward, don't let the knee cave in.",
+      "2977138718.mp3": "Shorter step back.",
+      "cue_curtsy_lunge.mp3": "Hold the dumbbell tight to your chest, torso slightly leaned for balance. Step one leg diagonally behind and lower, back knee hovering just off the floor, front foot planted. Exhale and drive up through the front glute and leg.",
+      "f2574b89c8.mp3": "Upper arms tight, don't swing your back. Lower slowly.",
+      "b6f861d506.mp3": "Ribs down, don't arch your back.",
+      "cue_curl_press.mp3": "Elbows pinned to your sides, curl both dumbbells to the front of your shoulders first. Then open your arms, turn your palms forward, exhale and press overhead. Don't lock out hard at the top, and lower back along the same path.",
+      "6fe9d1c1bc.mp3": "Don't round your back as you rise.",
+      "a3de0d0043.mp3": "Lift your chest, don't lean too far forward.",
+      "4e072d2004.mp3": "Keep both shoulders level, don't lean to one side.",
+      "cue_dumbbell_squat.mp3": "Feet slightly wider than shoulder width, dumbbells racked in front of your shoulders. Brace your core, keep your back straight. Inhale as you hinge and squat until your thighs are parallel to the floor. Keep your knees over your toes, don't let them cave in. Exhale and drive up through your heels.",
+      "3ff4399b4c.mp3": "Elbows tucked to forty-five degrees, touch the floor and pause one second.",
+      "d6d714dd1b.mp3": "Controlled two-second lower.",
+      "cue_floor_press.mp3": "Lie on your back, knees bent, feet planted, core tight, lower back on the floor. Tuck your elbows in to about forty-five degrees. Exhale and press the dumbbells straight up above your chest. Inhale and lower until your upper arms just touch the floor.",
+      "dce6052878.mp3": "Shoulder height is enough, let your elbows lead.",
+      "cue_deadlift_pull.mp3": "Set both dumbbells close to your shins, side by side. Bend your knees slightly, inhale and push your hips back to hinge, keeping your back straight and feeling the stretch in your hamstrings. Exhale, drive your hips forward and stand, then drive your elbows high to pull the dumbbells to your chest.",
+      "hr_high.mp3": "Heart rate is high. Watch your pace.",
+      "hr_danger.mp3": "Heart rate is at the limit. Stop and recover."
+    },
+    "voice_en": "V07_科技感男生 (cross-lingual), df=1.25, emo=0.5"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Reppy</string>
+    <string name="title_activity_main">Reppy</string>
+    <string name="package_name">com.reppy.app</string>
+    <string name="custom_url_scheme">com.reppy.app</string>
+</resources>

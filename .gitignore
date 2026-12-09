@@ -1,0 +1,84 @@
+# ============================================================
+# 依赖与构建产物
+# ============================================================
+node_modules/
+dist/
+.vite/
+.cache/
+
+# ============================================================
+# 环境变量与密钥（绝不入库）
+# ============================================================
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+keystore.properties
+signing.properties
+
+# ============================================================
+# Android：只保留工程与原生配置，忽略生成物
+# ============================================================
+android/.gradle/
+android/build/
+android/app/build/
+android/build_alt/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# cap sync 生成的 Web 资源（由 dist 拷贝而来，重新 sync 即可再生）
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# ============================================================
+# iOS：Pods / 构建缓存 / 用户级配置
+# ============================================================
+ios/App/Pods/
+ios/App/Podfile.lock
+ios/App/build/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/DerivedData/
+ios/**/xcuserdata/
+ios/**/*.xcuserstate
+
+# ============================================================
+# 本地开发脚本与中间产物（含本机绝对路径，按需手动纳入 tools/）
+# ============================================================
+_tts_tmp/
+_*.py
+_*.cjs
+_*.mjs
+*.bak
+tmp_*
+temp_*
+
+# TTS 配音生成脚本：写死了本机 E:\ 路径，不入库
+app/_bake_*.py
+_bake_*.py
+_bake_en_sample.py
+_pa.cjs
+
+# Release 签名（绝不入库）
+reppy-release.jks
+android/reppy-release.jks
+android/keystore.properties
+
+# ============================================================
+# 系统 / 编辑器
+# ============================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.log
