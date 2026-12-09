@@ -126,7 +126,7 @@ Both artifacts live on the **[latest release](https://github.com/max79855/reppy/
 
 ### Android — signed APK
 
-> [`Reppy-v1.0.0-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-v1.0.0-release.apk) · 28.6 MB
+> [`Reppy-v1.0.1-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.1/Reppy-v1.0.1-release.apk) · 28.6 MB
 
 | | |
 |---|---|
@@ -138,7 +138,7 @@ Install it straight from the browser — no Play Store, no account.
 
 ### iOS — unsigned IPA (bring your own signing)
 
-> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-ios-unsigned.ipa) · 25.5 MB
+> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.1/Reppy-ios-unsigned.ipa) · 25.5 MB
 
 Rebuilt from source on every `v*` tag by the [iOS workflow](.github/workflows/build-ios.yml) on a macOS runner. It is **not signed** — iOS refuses to install it as-is. Sign it yourself with a sideloading tool:
 
@@ -174,7 +174,7 @@ npm run build        # → dist/
 ```bash
 npm run build && npx cap sync android
 cd android
-./gradlew assembleRelease    # → Reppy-v1.0.0-release.apk
+./gradlew assembleRelease    # → Reppy-v1.0.1-release.apk
 ```
 
 Release signing reads `android/keystore.properties` (gitignored). Generate your own:

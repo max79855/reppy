@@ -1,7 +1,7 @@
 {
   "name": "jiansheng-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "健身视觉 AI · 移动端实时原型（Phase 2-A）",
   "scripts": {

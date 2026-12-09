@@ -124,7 +124,7 @@
 
 ### 安卓 —— 已签名 APK
 
-> [`Reppy-v1.0.0-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-v1.0.0-release.apk) · 28.6 MB
+> [`Reppy-v1.0.1-release.apk`](https://github.com/max79855/reppy/releases/download/v1.0.1/Reppy-v1.0.1-release.apk) · 28.6 MB
 
 | | |
 |---|---|
@@ -136,7 +136,7 @@
 
 ### iOS —— 未签名 IPA（自备签名）
 
-> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.0/Reppy-ios-unsigned.ipa) · 25.5 MB
+> [`Reppy-ios-unsigned.ipa`](https://github.com/max79855/reppy/releases/download/v1.0.1/Reppy-ios-unsigned.ipa) · 25.5 MB
 
 每次推送 `v*` 标签，[iOS 工作流](.github/workflows/build-ios.yml) 会在 macOS 云机器上从源码重新编译。这个包**没有签名**，iOS 会直接拒绝安装，需要用侧载工具自己签：
 
@@ -172,7 +172,7 @@ npm run build        # → dist/
 ```bash
 npm run build && npx cap sync android
 cd android
-./gradlew assembleRelease    # → Reppy-v1.0.0-release.apk
+./gradlew assembleRelease    # → Reppy-v1.0.1-release.apk
 ```
 
 Release 签名读取 `android/keystore.properties`（已加入 gitignore）。自己生成一份：
